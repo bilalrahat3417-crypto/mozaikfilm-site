@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '7'  # asset version (cache busting)
+V = '8'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -229,20 +229,29 @@ def page_hero(title, lead):
 
 # ------------------------------------------------------------------ pages
 def home():
-    pat = ['t', 'e', 'i', 't', 'e',
-           'i', 't', 't', 'i', 't',
-           'e', 'i', 't', 'e', 'i',
-           't', 'i', 'e', 't', 'i',
-           'e', 't', 'i', 't', 'e']
-    imgs = ['GjtlFSv2N44', 'uEO5Zouc2eI', 'a79fNtnx72c', 'c_exGL46Pzk', 'pdrfnueDpE8', 'thkcmZ0u60o', 'sh00SnhbQCI', 'gI_szqyD9NU']
+    # hero mosaic: one frame per client, mixed with logo-colour squares
+    import random
+    rnd = random.Random(9)
+    seen, imgs = set(), []
+    for v in sorted(R.VIDEOS, key=lambda v: (not v.get('feat'))):
+        n = tr(v['client']).split(' · ')[0]
+        if n in seen or n in ('Mozaik Film', 'İnovatif ürün lansmanları', 'Avrupa Birliği projesi'):
+            continue
+        seen.add(n); imgs.append((v['v'], n))
+    COLS_N, ROWS_N = 8, 7
+    total = COLS_N * ROWS_N
+    n_img = min(len(imgs), 38)
+    kinds = ['i'] * n_img + ['e'] * 4
+    kinds += ['t'] * (total - len(kinds))
+    rnd.shuffle(kinds)
+    rnd.shuffle(imgs)
     tiles = list(C.values())
     cells, ii, ti = '', 0, 0
-    for p in pat:
-        if p == 'i':
-            v = VID[imgs[ii]]; ii += 1
-            name = tr(v['client'])
-            cells += f'<button type="button" data-yt="{v["v"]}" data-title="{esc(name)}" aria-label="{esc(name)} videosunu oynat"><img src="{thumb(v["v"])}" alt="" width="960" height="540"><span>{esc(name)}</span></button>'
-        elif p == 't':
+    for k in kinds:
+        if k == 'i':
+            vid, name = imgs[ii]; ii += 1
+            cells += f'<button type="button" data-yt="{vid}" data-title="{esc(name)}" aria-label="{esc(name)} videosunu oynat"><img src="{thumb(vid)}" alt="" width="960" height="540" loading="lazy"><span>{esc(name)}</span></button>'
+        elif k == 't':
             cells += f'<div class="t" style="--tc:{tiles[(ti * 3) % len(tiles)]}"></div>'; ti += 1
         else:
             cells += '<div class="e"></div>'
