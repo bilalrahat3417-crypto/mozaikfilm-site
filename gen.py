@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '6'  # asset version (cache busting)
+V = '7'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -130,7 +130,7 @@ def shell(page, title, desc, body, path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
-<script>try{{if(sessionStorage.getItem('mz')==='1'){{sessionStorage.removeItem('mz');document.documentElement.classList.add('mz-in')}}}}catch(e){{}}</script>
+<script>try{{if(sessionStorage.getItem('mz')==='1'){{sessionStorage.removeItem('mz');var d=document.documentElement;d.classList.add('mz-in');d.style.setProperty('--mzph',-(Date.now()%900)+'ms')}}}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body style="--c:{PAGE_C[page]}">

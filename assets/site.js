@@ -4,44 +4,25 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   var mz = document.getElementById('mz');
-  var DUR = 320, SPREAD = 380;
 
-  /* ---------- page transition: colour bars sweeping left to right ---------- */
-  var BARS = ['#6A33A6', '#3090C0', '#40C0C0', '#40A060', '#90D030', '#F0E040', '#F07020', '#E05080', '#9030B0'];
-  var STEP = 45;
-  DUR = 550; SPREAD = STEP * (BARS.length - 1);
-  function build() {
-    mz.style.gridTemplateColumns = 'repeat(' + BARS.length + ',1fr)';
-    mz.style.gridTemplateRows = '1fr';
-    mz.innerHTML = BARS.map(function (c, i) {
-      return '<i style="--tc:' + c + ';--d:' + ((BARS.length - 1 - i) * STEP) + 'ms"></i>';
-    }).join('');
-  }
+  /* ---------- page transition: colour bars flowing left to right without stopping ---------- */
+  function phase() { root.style.setProperty('--mzph', -(Date.now() % 900) + 'ms'); }
 
   function enter() {
     if (!mz) return;
     if (reduce || !root.classList.contains('mz-in')) { root.classList.remove('mz-in'); return; }
-    build();
-    mz.classList.add('cover');
-    mz.querySelectorAll('i').forEach(function (t) { t.style.transition = 'none'; });
-    mz.offsetWidth;
-    mz.classList.add('ready');
-    mz.querySelectorAll('i').forEach(function (t) { t.style.transition = ''; });
-    mz.offsetWidth;
     requestAnimationFrame(function () {
-      mz.classList.add('gone');
-      mz.classList.remove('cover');
-      setTimeout(function () { root.classList.remove('mz-in'); mz.innerHTML = ''; mz.classList.remove('ready', 'gone'); }, DUR + SPREAD + 120);
+      mz.classList.add('out');
+      setTimeout(function () { root.classList.remove('mz-in'); mz.classList.remove('out'); }, 650);
     });
   }
 
   function leave(href) {
-    build();
-    mz.classList.remove('gone');
+    phase();
     mz.offsetWidth;
-    mz.classList.add('cover');
+    mz.classList.add('in');
     try { sessionStorage.setItem('mz', '1'); } catch (e) {}
-    setTimeout(function () { location.href = href; }, DUR + SPREAD + 40);
+    setTimeout(function () { location.href = href; }, 480);
   }
 
   document.addEventListener('click', function (e) {
@@ -57,7 +38,7 @@
   });
 
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted && mz) { mz.classList.remove('cover'); mz.innerHTML = ''; root.classList.remove('mz-in'); }
+    if (e.persisted && mz) { mz.classList.remove('in', 'out'); root.classList.remove('mz-in'); }
   });
   enter();
 
