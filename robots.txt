@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mozaikfilm.com.tr/sitemap.xml
