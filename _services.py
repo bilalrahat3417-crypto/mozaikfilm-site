@@ -134,6 +134,19 @@ SERVICES = [
          faq=[('En az kaç adet sipariş verilebiliyor?', 'Ürüne ve baskı tekniğine göre değişir. Teklifte her ürün için en az adet ve teslim süresi yazılı olarak belirtilir.'),
               ('Tasarım da sizden mi?', 'Evet. Logonuzu ve renklerinizi ürüne uygun hâle getiriyor, baskıdan önce onayınıza sunuyoruz.'),
               FIYAT]),
+    dict(slug='acilis-organizasyonu', group='org', c=C['pink'], short='Açılış organizasyonu',
+         title='Açılış organizasyonları',
+         text='Mağaza, restoran, klinik, şube ve fabrika açılışlarını davetten kurdele kesimine, sahneden çekime kadar tek elden organize ediyoruz.',
+         detail='Açılış günü, işletmenizin şehre kendini tanıttığı gündür. Konsepti ve programı birlikte belirliyor; davetiye, süsleme, ses-ışık, '
+                'sunucu, müzik ve ikram koordinasyonunu üstleniyoruz. Günü fotoğraf, video ve drone ile çekip aynı akşam sosyal medyada paylaşılacak '
+                'Reels\'i hazırlıyoruz; açılış öncesi duyuru kampanyasını da reklamlarla destekliyoruz.',
+         items=['Konsept, program ve davetli listesi', 'Davetiye, afiş ve açılış duyurusu', 'Süsleme, balon, çiçek ve kurdele töreni',
+                'Ses, ışık, sahne, sunucu ve canlı müzik', 'İkram ve hediye koordinasyonu', 'Fotoğraf, video, drone ve aynı gün Reels'],
+         who='Yeni açılan mağazalar, restoranlar, kafeler, klinikler, şubeler, bayiler ve fabrikalar',
+         works=dict(),
+         faq=[('Ne kadar önceden haber vermeliyiz?', 'Genelde iki üç hafta önceden planlamaya başlamak yeterli; davetli sayısı ve kapsam büyüdükçe süre uzar.'),
+              ('Sadece çekim ya da sadece organizasyon alınabilir mi?', 'Evet. Organizasyonun tamamını, yalnızca açılış duyurusu ve reklamını ya da yalnızca foto-video çekimini ayrı ayrı alabilirsiniz.'),
+              FIYAT]),
     dict(slug='web-sitesi', group='dig', c=C['blue'], short='Web sitesi',
          title='Kurumsal web sitesi',
          text='Hızlı açılan, telefonda düzgün görünen, WhatsApp\'a ve haritaya tek dokunuşla bağlanan web siteleri. Alan adı ve kurumsal e-posta dahil.',
@@ -176,10 +189,12 @@ SERVICES = [
 GROUPS = [
     ('plan', 'Planlıyoruz', 'Ne paylaşılacağına, kurumsal kimliğinizin nasıl görüneceğine ve reklam bütçesinin nereye gideceğine birlikte karar veriyoruz.'),
     ('prod', 'Üretiyoruz', 'Tanıtım ve reklam filmi, video, fotoğraf, drone, 3D ve promosyon ürünleri: hepsi kendi ekibimizle üretilir.'),
+    ('org', 'Organize ediyoruz', 'Açılışlar: davetten kurdele kesimine, sahneden aynı gün paylaşılan videoya kadar günün tamamını biz yürütüyoruz.'),
     ('dig', 'Yayınlıyoruz', 'Web sitesi, Google SEO ve QR menü: müşterinin sizi bulduğu ve sipariş verdiği yerleri de biz kuruyoruz.'),
 ]
 
 ORDER = ['sosyal-medya', 'kurumsal-kimlik', 'dijital-reklam',
          'kurumsal-tanitim', 'reklam-filmi', 'reels', 'drone', 'fotograf', '3d', 'promosyon-urunleri',
+         'acilis-organizasyonu',
          'web-sitesi', 'google-seo', 'qr-menu']
 SERVICES.sort(key=lambda x: ORDER.index(x['slug']))

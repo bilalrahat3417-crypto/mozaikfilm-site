@@ -97,7 +97,7 @@ def shell(page, title, desc, body, path):
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Mozaik Film',
         'alternateName': 'Mozaik Creative Content Agency', 'url': BASE + '/', 'logo': BASE + '/assets/img/icon-512.png',
         'image': BASE + '/assets/img/og.jpg', 'email': EMAIL, 'telephone': TEL, 'foundingDate': '2009',
-        'description': 'Şanlıurfa ve İstanbul merkezli creative content agency: kurumsal tanıtım ve reklam filmi, kurumsal kimlik, sosyal medya yönetimi, drone, fotoğraf, 3D modelleme, promosyon ürünleri, web sitesi, Google SEO, QR menü, Meta ve Google reklamları.',
+        'description': 'Şanlıurfa ve İstanbul merkezli creative content agency: kurumsal tanıtım ve reklam filmi, kurumsal kimlik, sosyal medya yönetimi, drone, fotoğraf, 3D modelleme, promosyon ürünleri, açılış organizasyonları, web sitesi, Google SEO, QR menü, Meta ve Google reklamları.',
         'address': [
             {'@type': 'PostalAddress', 'streetAddress': 'Çamlıyayla Mah. 6033 Sk. No:40', 'addressLocality': 'Karaköprü',
              'addressRegion': 'Şanlıurfa', 'addressCountry': 'TR'},
@@ -339,7 +339,7 @@ def hizmetler():
         + out + f'''<section class="alt" style="--c:{C['green']}"><div class="wrap"><div class="sec-head"><h2>Nasıl çalışıyoruz</h2><p>Sabit fiyat listemiz yok; her işi ihtiyaca göre planlayıp yazılı teklif veriyoruz.</p></div>{steps()}</div></section>''' \
         + cta('Hangi hizmete ihtiyacınız var?', 'Kısaca anlatın; işinize uygun hizmetleri ve fiyatı içeren teklifi size gönderelim.')
     return shell('hizmetler', 'Hizmetler | Mozaik Film',
-                 'Sosyal medya yönetimi, kurumsal kimlik, Meta ve Google reklamları, Reels, kurumsal tanıtım ve reklam filmi, drone ve FPV, fotoğraf, 3D modelleme, promosyon ürünleri, web sitesi, Google SEO ve QR menü.',
+                 'Sosyal medya yönetimi, kurumsal kimlik, Meta ve Google reklamları, Reels, kurumsal tanıtım ve reklam filmi, drone ve FPV, fotoğraf, 3D modelleme, promosyon ürünleri, açılış organizasyonları, web sitesi, Google SEO ve QR menü.',
                  body, '/hizmetler/')
 
 
