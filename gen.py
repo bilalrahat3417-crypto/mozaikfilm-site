@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '4'  # asset version (cache busting)
+V = '6'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
