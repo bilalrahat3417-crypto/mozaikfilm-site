@@ -239,11 +239,18 @@ def home():
             continue
         seen.add(n); imgs.append((v['v'], n))
     COLS_N, ROWS_N = 8, 7
-    total = COLS_N * ROWS_N
-    n_img = min(len(imgs), 38)
-    kinds = ['i'] * n_img + ['e'] * 4
-    kinds += ['t'] * (total - len(kinds))
-    rnd.shuffle(kinds)
+    # scattered like the quote cover: more gaps toward the edges, none in a solid block
+    cells_pos = [(r, c) for r in range(ROWS_N) for c in range(COLS_N)]
+    def edge(rc):
+        r, c = rc
+        return max(abs(r - (ROWS_N - 1) / 2) / (ROWS_N / 2), abs(c - (COLS_N - 1) / 2) / (COLS_N / 2))
+    order = sorted(cells_pos, key=lambda rc: edge(rc) + rnd.random() * 0.75, reverse=True)
+    empty = set(order[:18])
+    rest = [rc for rc in cells_pos if rc not in empty]
+    rnd.shuffle(rest)
+    n_img = min(len(imgs), 26)
+    img_cells = set(rest[:n_img])
+    kinds = ['e' if rc in empty else ('i' if rc in img_cells else 't') for rc in cells_pos]
     rnd.shuffle(imgs)
     tiles = list(C.values())
     cells, ii, ti = '', 0, 0
