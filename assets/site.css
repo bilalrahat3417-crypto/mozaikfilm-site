@@ -75,10 +75,20 @@ section{padding:clamp(64px,9vw,120px) 0}
 .more a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--c)}
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,4vw,56px);gap:clamp(32px,5vw,80px);align-items:center}
-.hero h1{max-width:13ch;font-size:clamp(38px,4.2vw,62px)}
-.hero .lead{margin-top:28px}
+section.mz-hero{padding:0;background:#121217;line-height:0;position:relative;overflow:hidden}
+.mz-hero img{cursor:pointer}
+.mz-lens{position:absolute;z-index:3;padding:0;border:0;background:none;line-height:1.2;cursor:pointer;
+  transform:translate(-50%,-50%) scale(.12) rotate(-4deg);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1.15),opacity .15s;pointer-events:none}
+.mz-lens.on{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;pointer-events:auto}
+.mz-lens i{display:block;width:150px;height:150px;border-radius:6px;background-color:#000;background-size:auto 100%;background-repeat:no-repeat;
+  box-shadow:0 0 0 3px #fff,0 14px 40px rgba(0,0,0,.7)}
+.mz-lens span{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1B1B22;font-weight:700;font-size:13px;padding:5px 10px;border-radius:5px}
+@media (max-width:700px){.mz-lens i{width:110px;height:110px}}
+.mz-hero img{width:100%;height:auto;display:block}
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hero h1{max-width:12ch;font-size:clamp(38px,4.6vw,68px)}
+.hero .lead{margin-top:6px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
 .facts div{min-width:120px}
 .facts dt{font-size:14px;color:var(--mute)}
@@ -87,14 +97,18 @@ section{padding:clamp(64px,9vw,120px) 0}
 @media (max-width:600px){.mosaic{grid-template-columns:repeat(10,1fr)}.mosaic > :nth-child(n+91){display:none}}
 
 /* the mosaic: squares of colour and frames from the work */
-.mosaic{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
-.mosaic > *{aspect-ratio:1;border-radius:3px;border:0;padding:0;margin:0;overflow:hidden;position:relative}
-.mosaic .t{background:var(--tc)}
-.mosaic .e{background:transparent}
-.mosaic button{cursor:pointer;background:#000}
-.mosaic button img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
-.mosaic button:hover img{transform:scale(1.08);opacity:.75}
-.mosaic button span{position:absolute;inset:auto 0 0 0;padding:4px 5px;font-size:10px;line-height:1.2;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:opacity .25s;text-align:left}
+.mosaic{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.mosaic > *{aspect-ratio:1;border:0;padding:0;margin:0;position:relative;border-radius:2px;
+  transform:var(--tf);clip-path:var(--cp)}
+.mosaic .t{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),
+  linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.28)),var(--tc)}
+.mosaic .e{background:transparent;clip-path:none}
+.mosaic button{cursor:pointer;background:#000;overflow:visible;transition:transform .35s ease}
+.mosaic button img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
+.mosaic button::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 55%),linear-gradient(145deg,transparent 40%,rgba(0,0,0,.3))}
+.mosaic button:hover,.mosaic button:focus-visible{transform:scale(2.4);z-index:5;clip-path:none;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.mosaic button span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;white-space:nowrap;padding:2px 5px;font-size:5px;font-weight:700;background:#fff;color:#1B1B22;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s}
 .mosaic button:hover span,.mosaic button:focus-visible span{opacity:1}
 
 /* ---------- services ---------- */

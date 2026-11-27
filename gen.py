@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '9'  # asset version (cache busting)
+V = '13'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -229,39 +229,6 @@ def page_hero(title, lead):
 
 # ------------------------------------------------------------------ pages
 def home():
-    # hero mosaic: one frame per client, mixed with logo-colour squares
-    import random
-    rnd = random.Random(9)
-    seen, imgs = set(), []
-    for v in sorted(R.VIDEOS, key=lambda v: (not v.get('feat'))):
-        n = tr(v['client']).split(' · ')[0]
-        if n in seen or n in ('Mozaik Film', 'İnovatif ürün lansmanları', 'Avrupa Birliği projesi'):
-            continue
-        seen.add(n); imgs.append((v['v'], n))
-    COLS_N, ROWS_N = 14, 9
-    # scattered like the quote cover: more gaps toward the edges, none in a solid block
-    cells_pos = [(r, c) for r in range(ROWS_N) for c in range(COLS_N)]
-    def edge(rc):
-        r, c = rc
-        return max(abs(r - (ROWS_N - 1) / 2) / (ROWS_N / 2), abs(c - (COLS_N - 1) / 2) / (COLS_N / 2))
-    order = sorted(cells_pos, key=lambda rc: edge(rc) + rnd.random() * 0.75, reverse=True)
-    empty = set(order[:46])
-    rest = [rc for rc in cells_pos if rc not in empty]
-    rnd.shuffle(rest)
-    n_img = min(len(imgs), 48)
-    img_cells = set(rest[:n_img])
-    kinds = ['e' if rc in empty else ('i' if rc in img_cells else 't') for rc in cells_pos]
-    rnd.shuffle(imgs)
-    tiles = list(C.values())
-    cells, ii, ti = '', 0, 0
-    for k in kinds:
-        if k == 'i':
-            vid, name = imgs[ii]; ii += 1
-            cells += f'<button type="button" data-yt="{vid}" data-title="{esc(name)}" aria-label="{esc(name)} videosunu oynat"><img src="{thumb(vid)}" alt="" width="960" height="540" loading="lazy"><span>{esc(name)}</span></button>'
-        elif k == 't':
-            cells += f'<div class="t" style="--tc:{tiles[(ti * 3) % len(tiles)]}"></div>'; ti += 1
-        else:
-            cells += '<div class="e"></div>'
     feat = ['y8e8dVpC8Y8', 'HUCT3fpMwro', 'CaEpDxcQTCc', 'JT1DtpHhIiQ', 'SLy5pIf6GoM', '1r3RrJj6mlE']
     works = ''.join(work_card(VID[i]) for i in feat)
     loops = ''.join(
@@ -276,11 +243,18 @@ def home():
         if n not in clients:
             clients.append(n)
     cl = ''.join(f'<li>{esc(n)}</li>' for n in clients)
-    body = f'''<section class="hero">
+    body = f'''<section class="mz-hero" aria-label="Mozaik Film">
+  <picture>
+    <source media="(max-width:700px)" srcset="/assets/img/mozaik-hero-m.jpg">
+    <img src="/assets/img/mozaik-hero.jpg" width="2873" height="884" alt="Mozaik Film logosu: çektiğimiz filmlerden binlerce kareyle döşenmiş bir mozaik" fetchpriority="high">
+  </picture>
+  <button class="mz-lens" type="button" hidden><i></i><span></span></button>
+</section>
+<section class="hero">
   <div class="wrap">
+    <h1>Her marka bir mozaik. Parçalarını biz üretiyoruz.</h1>
     <div>
-      <h1>Her marka bir mozaik. Parçalarını biz üretiyoruz.</h1>
-      <p class="lead">Mozaik Film; reklam filmi, sosyal medya içeriği, drone çekimi, 3D modelleme ve Meta ile Google reklamlarını tek ekipte üreten bir creative content agency.</p>
+      <p class="lead">Mozaik Film; reklam filmi, sosyal medya içeriği, drone çekimi, 3D modelleme ve Meta ile Google reklamlarını tek ekipte üreten bir creative content agency. Yukarıdaki logonun her taşı, çektiğimiz bir filmden bir kare.</p>
       <div class="btns">
         <a class="btn solid" href="/isler/">İşlerimizi izleyin</a>
         <a class="btn" href="{WA}" target="_blank" rel="noopener">{WA_ICON} WhatsApp'tan yazın</a>
@@ -291,7 +265,6 @@ def home():
         <div><dt>Ofisler</dt><dd>Şanlıurfa ve İstanbul</dd></div>
       </dl>
     </div>
-    <div class="mosaic">{cells}</div>
   </div>
 </section>
 

@@ -91,6 +91,58 @@
     });
   }
 
+  /* ---------- hero mosaic: hover a stone to see the frame inside ---------- */
+  var hero = document.querySelector('.mz-hero');
+  if (hero) {
+    var himg = hero.querySelector('img'), lens = hero.querySelector('.mz-lens');
+    var maps = {}, cur = null, hideT;
+    function mapFor(src) {
+      var u = src.split('?')[0].replace(/\.jpg$/, '.json');
+      if (maps[u]) return maps[u];
+      maps[u] = { loading: true };
+      fetch(u).then(function (r) { return r.json(); }).then(function (d) { d.cells = d.grid.split(','); maps[u] = d; }).catch(function () {});
+      return maps[u];
+    }
+    function at(ev) {
+      var m = mapFor(himg.currentSrc || himg.src);
+      if (!m || !m.cells) return null;
+      var r = himg.getBoundingClientRect();
+      var c = Math.floor((ev.clientX - r.left) / r.width * m.cols), w = Math.floor((ev.clientY - r.top) / r.height * m.rows);
+      if (c < 0 || w < 0 || c >= m.cols || w >= m.rows) return null;
+      var k = m.cells[w * m.cols + c];
+      if (k === '' || k == null) return null;
+      var p = m.pool[parseInt(k, 16)];
+      var hr = hero.getBoundingClientRect();
+      return { key: w * m.cols + c, vid: p[0], fx: p[1], name: p[2],
+        x: r.left - hr.left + (c + .5) * r.width / m.cols, y: r.top - hr.top + (w + .5) * r.height / m.rows };
+    }
+    function show(t) {
+      clearTimeout(hideT);
+      if (cur && cur.key === t.key) return;
+      cur = t;
+      lens.classList.remove('on');
+      lens.style.left = Math.min(Math.max(t.x, 90), hero.clientWidth - 90) + 'px';
+      lens.style.top = Math.min(Math.max(t.y, 85), hero.clientHeight - 110) + 'px';
+      var i = lens.querySelector('i');
+      i.style.backgroundImage = 'url(' + (himg.currentSrc || himg.src).replace(/img\/mozaik-hero[^/]*$/, 'work/') + t.vid + '.jpg)';
+      i.style.backgroundPosition = (t.fx * 100) + '% 0';
+      lens.querySelector('span').textContent = t.name;
+      lens.setAttribute('data-yt', t.vid);
+      lens.setAttribute('data-title', t.name);
+      lens.setAttribute('aria-label', t.name + ' videosunu oynat');
+      lens.hidden = false;
+      lens.offsetWidth;
+      lens.classList.add('on');
+    }
+    function hide() { hideT = setTimeout(function () { cur = null; lens.classList.remove('on'); }, 120); }
+    himg.addEventListener('mousemove', function (e) { var t = at(e); if (t) show(t); else hide(); });
+    himg.addEventListener('mouseleave', function (e) { if (e.relatedTarget !== lens && !lens.contains(e.relatedTarget)) hide(); });
+    lens.addEventListener('mouseleave', hide);
+    lens.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+    himg.addEventListener('click', function (e) { var t = at(e); if (t) { show(t); } });
+    mapFor(himg.currentSrc || himg.src);
+  }
+
   /* ---------- lazy loops + instagram ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (ents) {
     ents.forEach(function (en) {
