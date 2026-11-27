@@ -53,7 +53,7 @@ def stone_mask(size, jit):
     return m
 
 
-def build(logo, out, W, H, tile, logo_box, bg_photo=0.6):
+def build(logo, out, W, H, tile, logo_box, bg_photo=0.97):
     grout = 3 if tile > 20 else 2
     cols, rows = W // tile, H // tile
     W, H = cols * tile, rows * tile
@@ -76,11 +76,11 @@ def build(logo, out, W, H, tile, logo_box, bg_photo=0.6):
                 white = min(target) > 200
                 cands = sorted(range(len(pool)), key=lambda i: dist(pool[i][1], target))[:6]
                 pi = rnd.choice(cands); ph = pool[pi][0]; grid.append(pi)
-                img = mix(ph, target, 0.64 if white else 0.46)
+                img = mix(ph, target, 0.8 if white else 0.5)
             else:
                 if rnd.random() < bg_photo:
                     pi = rnd.randrange(len(pool)); ph = pool[pi][0]; grid.append(pi)
-                    img = mix(ph, INK, rnd.uniform(.66, .8))
+                    img = mix(ph, INK, rnd.uniform(.42, .56))
                 else:
                     grid.append(-1)
                     v = rnd.randint(-4, 10)
