@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '8'  # asset version (cache busting)
+V = '9'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -238,17 +238,17 @@ def home():
         if n in seen or n in ('Mozaik Film', 'İnovatif ürün lansmanları', 'Avrupa Birliği projesi'):
             continue
         seen.add(n); imgs.append((v['v'], n))
-    COLS_N, ROWS_N = 8, 7
+    COLS_N, ROWS_N = 14, 9
     # scattered like the quote cover: more gaps toward the edges, none in a solid block
     cells_pos = [(r, c) for r in range(ROWS_N) for c in range(COLS_N)]
     def edge(rc):
         r, c = rc
         return max(abs(r - (ROWS_N - 1) / 2) / (ROWS_N / 2), abs(c - (COLS_N - 1) / 2) / (COLS_N / 2))
     order = sorted(cells_pos, key=lambda rc: edge(rc) + rnd.random() * 0.75, reverse=True)
-    empty = set(order[:18])
+    empty = set(order[:46])
     rest = [rc for rc in cells_pos if rc not in empty]
     rnd.shuffle(rest)
-    n_img = min(len(imgs), 26)
+    n_img = min(len(imgs), 48)
     img_cells = set(rest[:n_img])
     kinds = ['e' if rc in empty else ('i' if rc in img_cells else 't') for rc in cells_pos]
     rnd.shuffle(imgs)

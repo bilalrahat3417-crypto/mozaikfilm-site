@@ -76,18 +76,19 @@ section{padding:clamp(64px,9vw,120px) 0}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
-.hero h1{max-width:13ch;font-size:clamp(40px,5.4vw,78px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,4vw,56px);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{max-width:13ch;font-size:clamp(38px,4.2vw,62px)}
 .hero .lead{margin-top:28px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
 .facts div{min-width:120px}
 .facts dt{font-size:14px;color:var(--mute)}
 .facts dd{margin:0;font-weight:700;font-size:19px}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.mosaic{gap:4px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.mosaic{gap:3px}}
+@media (max-width:600px){.mosaic{grid-template-columns:repeat(10,1fr)}.mosaic > :nth-child(n+91){display:none}}
 
 /* the mosaic: squares of colour and frames from the work */
-.mosaic{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-.mosaic > *{aspect-ratio:1;border-radius:4px;border:0;padding:0;margin:0;overflow:hidden;position:relative}
+.mosaic{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.mosaic > *{aspect-ratio:1;border-radius:3px;border:0;padding:0;margin:0;overflow:hidden;position:relative}
 .mosaic .t{background:var(--tc)}
 .mosaic .e{background:transparent}
 .mosaic button{cursor:pointer;background:#000}
