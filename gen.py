@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '3'  # asset version (cache busting)
+V = '4'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -34,55 +34,8 @@ MAP_IST = 'https://www.google.com/maps/search/?api=1&query=K%C3%BCrk%C3%A7%C3%BC
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.4 1 2.5c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>'
 
 # ------------------------------------------------------------------ services
-SERVICES = [
-    # group, id, colour, title, text, items, for whom
-    ('plan', 'sosyal-medya', C['purple'], 'Sosyal medya yönetimi',
-     'Aylık içerik planı, paylaşım takvimi ve düzenli raporla sayfanız her ay plansız değil, hedefli çalışır.',
-     ['İçerik stratejisi ve aylık takvim', 'Post, story ve carousel tasarımı', 'Hesap yönetimi ve mesaj takibi',
-      'Rakip ve sektör analizi', 'Aylık performans raporu'],
-     'Restoranlar, oteller, okullar, otomotiv bayileri ve yerel markalar'),
-    ('plan', 'marka-kimligi', C['red'], 'Marka kimliği ve tasarım',
-     'Logodan sosyal medya şablonlarına kadar markanızın her yerde aynı görünmesini sağlayan kurumsal kimlik.',
-     ['Logo ve kurumsal kimlik', 'Renk ve tipografi rehberi', 'Sosyal medya şablonları', 'Katalog, menü ve sunum tasarımı'],
-     'Yeni açılan işletmeler ve yenilenmek isteyen markalar'),
-    ('plan', 'reklam', C['green'], 'Meta ve Google reklamları',
-     'Instagram, Facebook ve Google\'da doğru kişiye ölçülebilir bir bütçeyle ulaşan reklam kurulumu ve yönetimi.',
-     ['Kampanya kurulumu ve hedefleme', 'Reklam görseli ve videosu', 'Piksel ve dönüşüm takibi',
-      'Haftalık optimizasyon', 'Bütçe ve sonuç raporu'],
-     'Satışı ve randevuyu artırmak isteyen her işletme'),
-    ('prod', 'reels', C['pink'], 'Reels ve kısa video',
-     'Telefon ekranı için kurgulanmış, ilk saniyede durduran dikey videolar. Çekimden seslendirmeye kadar.',
-     ['Reels, TikTok ve Shorts kurgusu', 'Sunuculu ve röportajlı çekimler', 'Motion grafik ve altyazı',
-      'Seslendirme ve müzik'],
-     'Her hafta düzenli video paylaşmak isteyen markalar'),
-    ('prod', 'film', C['orange'], 'Reklam ve tanıtım filmi',
-     'Senaryodan renk düzenine kadar kurumsal tanıtım ve reklam filmleri. İhracat yapan firmalar için Türkçe, İngilizce, Arapça ve Fransızca versiyonlar.',
-     ['Senaryo ve storyboard', 'Kurumsal tanıtım filmi', 'Reklam filmi', 'Belgesel ve okul filmleri',
-      'Kurgu, renk ve ses', 'Çok dilli versiyonlar'],
-     'Fabrikalar, inşaat firmaları, okullar ve kurumlar'),
-    ('prod', 'drone', C['teal'], 'Drone ve FPV çekim',
-     'Tesisinizi, mekânınızı ya da şantiyenizi havadan veya tek planda içeriden gezen FPV filmler.',
-     ['FPV tek plan filmler', 'Havadan tanıtım çekimi', 'İnşaat süreç filmleri', 'Etkinlik ve festival çekimi'],
-     'Oteller, restoranlar, fabrikalar ve inşaat projeleri'),
-    ('prod', 'fotograf', C['yellow'], 'Ürün ve mekân fotoğrafı',
-     'Menü, katalog, e-ticaret ve sosyal medya için stüdyoda ya da yerinde çekilen fotoğraflar.',
-     ['Stüdyo ürün fotoğrafı', 'Yemek ve menü fotoğrafı', 'Mekân ve otel fotoğrafı', 'Kurumsal portre'],
-     'Restoranlar, e-ticaret markaları ve üreticiler'),
-    ('prod', '3d', C['magenta'], '3D modelleme ve CGI',
-     'Ürününüzü 3D modelleyip stüdyo kalitesinde render ve animasyona dönüştürüyoruz. Ürün daha üretilmeden reklamı hazır olur.',
-     ['Ürün modelleme ve render', '3D ürün ve lansman filmi', 'Patlatılmış görünüm ve teknik anlatım',
-      '3D logo animasyonu', 'Reels için CGI içerik'],
-     'Üreticiler, kozmetik ve teknoloji markaları'),
-    ('dig', 'web', C['blue'], 'Web sitesi ve QR çözümleri',
-     'Hızlı açılan, mobil uyumlu web siteleri; restoran ve kafeler için QR menü ve QR satış sayfaları.',
-     ['Kurumsal web sitesi', 'QR menü', 'QR satış sayfası', 'Alan adı ve kurumsal e-posta', 'Google Haritalar ve arama görünürlüğü'],
-     'Web sitesi olmayan ya da sitesi eskimiş işletmeler'),
-]
-GROUPS = [
-    ('plan', 'Planlıyoruz', 'Ne paylaşılacağına, markanın nasıl görüneceğine ve reklam bütçesinin nereye gideceğine birlikte karar veriyoruz.'),
-    ('prod', 'Üretiyoruz', 'Video, fotoğraf, drone ve 3D: içeriğin tamamı kendi ekibimizle, kendi ekipmanımızla çekilir ve kurgulanır.'),
-    ('dig', 'Yayınlıyoruz', 'Ürettiğimiz içeriğin buluşacağı web sitesi, QR menü ve satış sayfalarını da biz kuruyoruz.'),
-]
+from _services import SERVICES, GROUPS
+SVC = {x['slug']: x for x in SERVICES}
 
 STEPS = [
     (C['purple'], 'Tanışma', 'İşletmenizi, hedefinizi ve bütçenizi dinliyoruz. Çoğu zaman bir WhatsApp mesajıyla başlar.'),
@@ -127,14 +80,18 @@ def work_card(v, note=True):
 
 
 # ------------------------------------------------------------------ shell
-NAV = [('hizmetler', 'Hizmetler'), ('isler', 'İşler'), ('3d', '3D'), ('hakkimizda', 'Hakkımızda'), ('iletisim', 'İletişim')]
-PAGE_C = {'home': C['purple'], 'hizmetler': C['pink'], 'isler': C['orange'], '3d': C['magenta'],
+NAV = [('hizmetler', 'Tüm hizmetler'), ('isler', 'İşler'), ('hakkimizda', 'Hakkımızda'), ('iletisim', 'İletişim')]
+PAGE_C = {'home': C['purple'], 'hizmetler': C['pink'], 'isler': C['orange'],
           'hakkimizda': C['green'], 'iletisim': C['blue'], '404': C['purple']}
+PAGE_C.update({x['slug']: x['c'] for x in SERVICES})
 
 
 def shell(page, title, desc, body, path):
     nav = ''.join(
         f'<a href="/{k}/"' + (' aria-current="page"' if k == page else '') + f'>{t}</a>' for k, t in NAV)
+    snav = ''.join(
+        f'<a href="/{x["slug"]}/" style="--sc:{x["c"]}"' + (' aria-current="page"' if x['slug'] == page else '') +
+        f'><i></i>{x["short"]}</a>' for x in SERVICES)
     canon = BASE + path
     ld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Mozaik Film',
@@ -183,8 +140,9 @@ def shell(page, title, desc, body, path):
   <div class="wrap">
     <a class="brand" href="/" aria-label="Mozaik Film ana sayfa"><img src="/assets/img/logo_beyaz.png" alt="Mozaik Film" width="137" height="40"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-    <nav class="nav" id="nav" aria-label="Ana menü">{nav}<a class="wa" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <nav class="nav" id="nav" aria-label="Ana menü">{nav}<a class="tel" href="tel:{TEL}">{PHONE}</a><a class="wa" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></nav>
   </div>
+  <nav class="snav" aria-label="Hizmetler"><div class="wrap">{snav}</div></nav>
 </header>
 <main id="main">
 {body}
@@ -224,10 +182,10 @@ def shell(page, title, desc, body, path):
 # ------------------------------------------------------------------ blocks
 def services_list():
     rows = ''
-    for g, sid, col, title, text, items, _ in SERVICES:
-        lis = ''.join(f'<li>{i}</li>' for i in items[:4])
-        rows += f'''<li style="--sc:{col}"><span class="sq" aria-hidden="true"></span>
-<h3><a href="/hizmetler/#{sid}">{title}</a></h3><p>{text}</p><ul>{lis}</ul></li>'''
+    for x in SERVICES:
+        lis = ''.join(f'<li>{i}</li>' for i in x['items'][:4])
+        rows += f'''<li style="--sc:{x['c']}"><span class="sq" aria-hidden="true"></span>
+<h3><a href="/{x['slug']}/">{x['title']}</a></h3><p>{x['text']}</p><ul>{lis}</ul></li>'''
     return f'<ul class="svc">{rows}</ul>'
 
 
@@ -250,13 +208,14 @@ def instagram():
 </section>'''
 
 
-def cta(h='Projenizi anlatın.', p='Ne yapmak istediğinizi bir mesajla yazın; aynı gün size fikir ve fiyatla dönelim.'):
+def cta(h='Projenizi anlatın.', p='Ne yapmak istediğinizi bir mesajla yazın; aynı gün size fikir ve fiyatla dönelim.', wa=None):
+    wa = wa or WA
     return f'''<section class="cta">
   <div class="wrap">
     <h2>{h}</h2>
     <p class="lead" style="margin-top:20px">{p}</p>
     <div class="btns">
-      <a class="btn solid" href="{WA}" target="_blank" rel="noopener">{WA_ICON} WhatsApp'tan yazın</a>
+      <a class="btn solid" href="{wa}" target="_blank" rel="noopener">{WA_ICON} WhatsApp'tan yazın</a>
       <a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>
       <a class="btn" href="tel:{TEL}">{PHONE}</a>
     </div>
@@ -340,7 +299,7 @@ def home():
     <div class="sec-head" style="display:block;margin:0">
       <h2>Ürününüz üretilmeden filmi hazır olsun.</h2>
       <p style="margin-top:20px">3D modelleme ve CGI ile ürününüzü stüdyo ışığında, istediğiniz açıdan ve istediğiniz hareketle gösteriyoruz. Çekim günü, numune ve stüdyo kirası gerekmez.</p>
-      <p class="more"><a href="/3d/">3D çalışmalarımız</a></p>
+      <p class="more"><a href="/3d/">3D modelleme sayfası</a></p>
     </div>
     <div class="loops">{loops}</div>
   </div>
@@ -371,12 +330,13 @@ def hizmetler():
     out = ''
     for gk, gt, gd in GROUPS:
         arts = ''
-        for g, sid, col, title, text, items, who in SERVICES:
-            if g != gk:
+        for x in SERVICES:
+            if x['group'] != gk:
                 continue
-            lis = ''.join(f'<li>{i}</li>' for i in items)
-            arts += f'''<article id="{sid}" style="--sc:{col}">
-  <div><h3>{title}</h3><p class="lead" style="margin-top:18px;font-size:18px">{text}</p><p class="for">Kimler için: {who}</p></div>
+            lis = ''.join(f'<li>{i}</li>' for i in x['items'])
+            arts += f'''<article id="{x['slug']}" style="--sc:{x['c']}">
+  <div><h3><a href="/{x['slug']}/">{x['title']}</a></h3><p class="lead" style="margin-top:18px;font-size:18px">{x['text']}</p><p class="for">Kimler için: {x['who']}</p>
+  <p class="more" style="margin-top:20px"><a href="/{x['slug']}/" style="--c:{x['c']}">{x['title']} sayfasına gidin</a></p></div>
   <ul>{lis}</ul>
 </article>'''
         out += f'''<section class="group" style="padding-bottom:40px">
@@ -422,38 +382,68 @@ def isler():
                  body, '/isler/')
 
 
-def uc_d():
-    loops = ''.join(
-        f'<figure><video data-src="/assets/video/{s}.mp4" poster="/assets/video/{s}.jpg" muted loop playsinline preload="none" aria-label="{t}, 3D ürün animasyonu"></video><figcaption>{t}</figcaption></figure>'
-        for s, t in CGI_LOOPS)
-    cgi = [v for v in R.VIDEOS if v['kind'] == 'cgi' or 'cgi' in v.get('discs', [])]
-    cards = ''.join(work_card(v) for v in cgi)
-    svc = [s for s in SERVICES if s[1] == '3d'][0]
-    lis = ''.join(f'<li>{i}</li>' for i in svc[5])
-    body = page_hero('3D modelleme ve CGI.',
-                     'Ürününüzü bilgisayarda birebir modelleyip ışığını, malzemesini ve hareketini biz kuruyoruz. Sonuç: çekimi mümkün olmayan açılar, kusursuz yüzeyler ve her mecraya uyan videolar.') + f'''
+def wa_for(title):
+    from urllib.parse import quote
+    return 'https://wa.me/905306264363?text=' + quote(f'Merhaba Mozaik Film, {title} hakkında bilgi almak istiyorum.')
+
+
+def service_page(slug):
+    x = SVC[slug]
+    w = x.get('works', {})
+    vids = [v for v in R.VIDEOS if v['kind'] in w.get('kind', []) or set(v.get('discs', [])) & set(w.get('disc', []))]
+    vids = sorted(vids, key=lambda v: (not v.get('feat'), -R.YEAR.get(v['v'], 0)))[:9]
+    lis = ''.join(f'<li>{i}</li>' for i in x['items'])
+    faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in x['faq'])
+    others = ''.join(f'<a href="/{o["slug"]}/" style="--sc:{o["c"]}"><i></i>{o["title"]}</a>' for o in SERVICES if o['slug'] != slug)
+    loops = ''
+    if x.get('loops'):
+        figs = ''.join(
+            f'<figure><video data-src="/assets/video/{s}.mp4" poster="/assets/video/{s}.jpg" muted loop playsinline preload="none" aria-label="{t}, 3D ürün animasyonu"></video><figcaption>{t}</figcaption></figure>'
+            for s, t in CGI_LOOPS)
+        loops = f'''<section style="padding-top:0"><div class="wrap"><div class="loops wide">{figs}</div>
+<p class="small mute" style="margin-top:16px">Tümü stüdyomuzda modellenip render edilmiş ürün çalışmaları.</p></div></section>'''
+    works = ''
+    if vids:
+        cards = ''.join(work_card(v) for v in vids)
+        works = f'''<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Bu alandaki işlerimiz</h2><p>Videoyu izlemek için görsele tıklayın.</p></div>
+    <div class="works">{cards}</div>
+    <p class="more"><a href="/isler/">Tüm işleri görün</a></p>
+  </div>
+</section>'''
+    wa = wa_for(x['title'])
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="/hizmetler/">Hizmetler</a></p>
+    <h1>{x['title']}</h1>
+    <p class="lead">{x['text']}</p>
+    <div class="btns"><a class="btn solid" href="{wa}" target="_blank" rel="noopener">{WA_ICON} Teklif isteyin</a><a class="btn" href="tel:{TEL}">{PHONE}</a></div>
+  </div>
+</section>
+{loops}
+<section style="padding-top:0">
+  <div class="wrap split" style="align-items:start">
+    <div class="sec-head" style="display:block;margin:0"><h2>Neler dahil</h2><p style="margin-top:20px">{x['detail']}</p><p class="for" style="margin-top:18px">Kimler için: {x['who']}</p></div>
+    <div class="svc-full"><article style="--sc:{x['c']};grid-template-columns:1fr;padding:0;border:0"><ul>{lis}</ul></article></div>
+  </div>
+</section>
+{works}
+<section class="alt" style="--c:{C['green']}"><div class="wrap"><div class="sec-head"><h2>Nasıl çalışıyoruz</h2><p>İlk mesajdan teslime kadar her adımda ne olacağını önceden bilirsiniz.</p></div>{steps()}</div></section>
+<section>
+  <div class="wrap split" style="align-items:start">
+    <div class="sec-head" style="display:block;margin:0"><h2>Sık sorulanlar</h2></div>
+    <div class="faq">{faq}</div>
+  </div>
+</section>
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="loops wide">{loops}</div>
-    <p class="small mute" style="margin-top:16px">Tümü stüdyomuzda modellenip render edilmiş ürün çalışmaları.</p>
+    <div class="sec-head"><h2>Diğer hizmetlerimiz</h2><p>Çoğu müşterimiz birkaç hizmeti birlikte alıyor; hepsi aynı ekipten çıkıyor.</p></div>
+    <div class="chips">{others}</div>
   </div>
 </section>
-<section style="padding-top:0">
-  <div class="wrap split">
-    <div class="sec-head" style="display:block;margin:0"><h2>Neler üretiyoruz</h2><p style="margin-top:20px">{svc[4]}</p></div>
-    <div class="svc-full"><article style="--sc:{svc[2]};grid-template-columns:1fr;padding:0;border:0"><ul>{lis}</ul></article></div>
-  </div>
-</section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><h2>3D ürün filmleri</h2><p>Müşterilerimiz için hazırladığımız lansman ve tanıtım filmleri.</p></div>
-    <div class="works big">{cards}</div>
-  </div>
-</section>
-{cta('Ürününüzü 3D görelim.', 'Ürün fotoğrafını ya da teknik çizimini gönderin; nasıl bir 3D film çıkacağını ve fiyatını söyleyelim.')}'''
-    return shell('3d', '3D modelleme ve CGI ürün filmleri | Mozaik Film',
-                 '3D ürün modelleme, render, CGI ürün animasyonu, patlatılmış görünüm ve 3D logo animasyonu. Mozaik Film, Şanlıurfa ve İstanbul.',
-                 body, '/3d/')
+{cta(x['title'] + ' için teklif alın.', 'Ne istediğinizi birkaç cümleyle yazın; aynı gün size fikir ve fiyatla dönelim.', wa)}'''
+    return shell(slug, f"{x['title']} | Mozaik Film", f"{x['text']} Mozaik Film, Şanlıurfa ve İstanbul.", body, f'/{slug}/')
 
 
 def hakkimizda():
@@ -524,7 +514,9 @@ def notfound():
     return shell('404', 'Sayfa bulunamadı | Mozaik Film', 'Aradığınız sayfa bulunamadı.', body, '/404.html')
 
 
-PAGES = {'': home, 'hizmetler': hizmetler, 'isler': isler, '3d': uc_d, 'hakkimizda': hakkimizda, 'iletisim': iletisim}
+PAGES = {'': home, 'hizmetler': hizmetler, 'isler': isler, 'hakkimizda': hakkimizda, 'iletisim': iletisim}
+for _x in SERVICES:
+    PAGES[_x['slug']] = (lambda sl: (lambda: service_page(sl)))(_x['slug'])
 
 for slug, fn in PAGES.items():
     d = slug or '.'

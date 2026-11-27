@@ -237,3 +237,37 @@ html.mz-in #mz.ready{background:transparent}
   html{scroll-behavior:auto}
   .mosaic button img,.work .play img{transition:none}
 }
+
+/* ---------- service bar (second header row) ---------- */
+.nav .tel{color:var(--mute);font-variant-numeric:tabular-nums}
+.snav{border-top:1px solid var(--line)}
+.snav .wrap{display:flex;gap:6px;height:52px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.snav .wrap::-webkit-scrollbar{display:none}
+.snav a{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#D9D7E3;padding:7px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.snav a i{width:10px;height:10px;border-radius:2px;background:var(--sc);flex:none}
+.snav a:hover{background:var(--panel);color:#fff}
+.snav a[aria-current=page]{background:var(--sc);color:#fff}
+.snav a[aria-current=page] i{background:#fff}
+@media (min-width:1200px){.snav .wrap{justify-content:space-between;gap:0}}
+@media (max-width:900px){.nav .tel{display:block}}
+html{scroll-padding-top:140px}
+.svc-full article{scroll-margin-top:140px}
+
+/* ---------- service pages ---------- */
+.crumb{margin:0 0 18px;font-size:15px}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:#fff}
+.page-hero .btns{margin-top:32px}
+.svc-full h3 a{text-decoration:none}
+.svc-full h3 a:hover{text-decoration:underline;text-decoration-color:var(--sc);text-underline-offset:6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:400;color:var(--c)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 22px;color:#CFCDDA;max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.chips a i{width:12px;height:12px;border-radius:2px;background:var(--sc)}
+.chips a:hover{border-color:var(--sc)}
