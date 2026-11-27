@@ -265,7 +265,7 @@ html.mz-in #mz.out{transform:translateX(101%);transition:transform .6s cubic-bez
 .snav a:hover{background:var(--panel);color:#fff}
 .snav a[aria-current=page]{background:var(--sc);color:#fff}
 .snav a[aria-current=page] i{background:#fff}
-@media (min-width:1200px){.snav .wrap{justify-content:space-between;gap:0}}
+@media (min-width:1000px){.snav .wrap{flex-wrap:wrap;height:auto;padding-top:7px;padding-bottom:7px;gap:2px 4px;overflow:visible}.snav a{padding:6px 9px;font-size:13.5px}}
 @media (max-width:900px){.nav .tel{display:block}}
 html{scroll-padding-top:140px}
 .svc-full article{scroll-margin-top:140px}

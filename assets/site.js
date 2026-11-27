@@ -166,3 +166,5 @@
   var ig = document.getElementById('ig');
   if (ig && io) io.observe(ig);
 })();
+
+(function(){var a=document.querySelector('.snav a[aria-current=page]');if(!a)return;var w=a.parentNode;if(w.scrollWidth>w.clientWidth){w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;}})();

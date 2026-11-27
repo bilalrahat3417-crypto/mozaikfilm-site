@@ -14,7 +14,7 @@ TEL = '+905306264363'
 WA = 'https://wa.me/905306264363?text=' + 'Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.'
 IG = 'https://www.instagram.com/mozaikfilm/'
 YT = 'https://www.youtube.com/@mozaikfilm'
-V = '13'  # asset version (cache busting)
+V = '14'  # asset version (cache busting)
 
 # newest posts on instagram.com/mozaikfilm (kind, code)
 IG_POSTS = [('p', 'DfW7eufx7Xh'), ('reel', 'DfWxFRURPX_'), ('reel', 'DfFmLWQRRHf'),
@@ -97,7 +97,7 @@ def shell(page, title, desc, body, path):
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Mozaik Film',
         'alternateName': 'Mozaik Creative Content Agency', 'url': BASE + '/', 'logo': BASE + '/assets/img/icon-512.png',
         'image': BASE + '/assets/img/og.jpg', 'email': EMAIL, 'telephone': TEL, 'foundingDate': '2009',
-        'description': 'Şanlıurfa ve İstanbul merkezli creative content agency: reklam ve tanıtım filmi, sosyal medya yönetimi, drone, fotoğraf, 3D modelleme, Meta ve Google reklamları.',
+        'description': 'Şanlıurfa ve İstanbul merkezli creative content agency: kurumsal tanıtım ve reklam filmi, kurumsal kimlik, sosyal medya yönetimi, drone, fotoğraf, 3D modelleme, promosyon ürünleri, web sitesi, Google SEO, QR menü, Meta ve Google reklamları.',
         'address': [
             {'@type': 'PostalAddress', 'streetAddress': 'Çamlıyayla Mah. 6033 Sk. No:40', 'addressLocality': 'Karaköprü',
              'addressRegion': 'Şanlıurfa', 'addressCountry': 'TR'},
@@ -339,7 +339,7 @@ def hizmetler():
         + out + f'''<section class="alt" style="--c:{C['green']}"><div class="wrap"><div class="sec-head"><h2>Nasıl çalışıyoruz</h2><p>Sabit fiyat listemiz yok; her işi ihtiyaca göre planlayıp yazılı teklif veriyoruz.</p></div>{steps()}</div></section>''' \
         + cta('Hangi hizmete ihtiyacınız var?', 'Kısaca anlatın; işinize uygun hizmetleri ve fiyatı içeren teklifi size gönderelim.')
     return shell('hizmetler', 'Hizmetler | Mozaik Film',
-                 'Sosyal medya yönetimi, marka kimliği, Meta ve Google reklamları, Reels, reklam ve tanıtım filmi, drone ve FPV, fotoğraf, 3D modelleme, web sitesi ve QR menü.',
+                 'Sosyal medya yönetimi, kurumsal kimlik, Meta ve Google reklamları, Reels, kurumsal tanıtım ve reklam filmi, drone ve FPV, fotoğraf, 3D modelleme, promosyon ürünleri, web sitesi, Google SEO ve QR menü.',
                  body, '/hizmetler/')
 
 
