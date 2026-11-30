@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-menu="Menü" data-close="Kapat" data-count="{n} iş gösteriliyor" data-play="{t} videosunu oynat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR menü ve QR satış sayfası | Mozaik Film</title>
 <meta name="description" content="Restoran, kafe ve oteller için fotoğraflı, çok dilli, fiyatı anında güncellenen QR menüler ve WhatsApp'tan sipariş alan satış sayfaları. Mozaik Film, Şanlıurfa ve İstanbul.">
 <link rel="canonical" href="https://mozaikfilm.com.tr/qr-menu/">
+<link rel="alternate" hreflang="tr" href="https://mozaikfilm.com.tr/qr-menu/"><link rel="alternate" hreflang="en" href="https://mozaikfilm.com.tr/en/qr-menu/"><link rel="alternate" hreflang="ar" href="https://mozaikfilm.com.tr/ar/qr-menu/"><link rel="alternate" hreflang="x-default" href="https://mozaikfilm.com.tr/en/qr-menu/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mozaik Film">
 <meta property="og:locale" content="tr_TR">
@@ -20,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/site.css?v=15">
 <script>try{if(sessionStorage.getItem('mz')==='1'){sessionStorage.removeItem('mz');var d=document.documentElement;d.classList.add('mz-in');d.style.setProperty('--mzph',-(Date.now()%900)+'ms')}}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Mozaik Film", "alternateName": "Mozaik Creative Content Agency", "url": "https://mozaikfilm.com.tr/", "logo": "https://mozaikfilm.com.tr/assets/img/icon-512.png", "image": "https://mozaikfilm.com.tr/assets/img/og.jpg", "email": "info@mozaikfilm.com.tr", "telephone": "+905306264363", "foundingDate": "2009", "description": "Şanlıurfa ve İstanbul merkezli creative content agency: kurumsal tanıtım ve reklam filmi, kurumsal kimlik, sosyal medya yönetimi, drone, fotoğraf, 3D modelleme, promosyon ürünleri, açılış organizasyonları, web sitesi, Google SEO, QR menü, Meta ve Google reklamları.", "address": [{"@type": "PostalAddress", "streetAddress": "Çamlıyayla Mah. 6033 Sk. No:40", "addressLocality": "Karaköprü", "addressRegion": "Şanlıurfa", "addressCountry": "TR"}, {"@type": "PostalAddress", "streetAddress": "Esenşehir, Kürkçüler Cd. No:25/B", "addressLocality": "Ümraniye", "addressRegion": "İstanbul", "postalCode": "34776", "addressCountry": "TR"}], "areaServed": ["Şanlıurfa", "İstanbul", "Türkiye"], "sameAs": ["https://www.instagram.com/mozaikfilm/", "https://www.youtube.com/@mozaikfilm"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Mozaik Film", "alternateName": "Mozaik Creative Content Agency", "url": "https://mozaikfilm.com.tr/", "logo": "https://mozaikfilm.com.tr/assets/img/icon-512.png", "image": "https://mozaikfilm.com.tr/assets/img/og.jpg", "email": "info@mozaikfilm.com.tr", "telephone": "+905306264363", "foundingDate": "2009", "description": "Restoran, kafe ve oteller için fotoğraflı, çok dilli, fiyatı anında güncellenen QR menüler ve WhatsApp'tan sipariş alan satış sayfaları. Mozaik Film, Şanlıurfa ve İstanbul.", "address": [{"@type": "PostalAddress", "streetAddress": "Çamlıyayla Mah. 6033 Sk. No:40", "addressLocality": "Karaköprü", "addressRegion": "Şanlıurfa", "addressCountry": "TR"}, {"@type": "PostalAddress", "streetAddress": "Esenşehir, Kürkçüler Cd. No:25/B", "addressLocality": "Ümraniye", "addressRegion": "İstanbul", "postalCode": "34776", "addressCountry": "TR"}], "areaServed": ["Şanlıurfa", "İstanbul", "Türkiye"], "knowsLanguage": ["tr", "en", "ar"], "sameAs": ["https://www.instagram.com/mozaikfilm/", "https://www.youtube.com/@mozaikfilm"]}</script>
 </head>
 <body style="--c:#E8C21A">
 <div id="mz" aria-hidden="true"></div>
@@ -30,8 +31,9 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Mozaik Film ana sayfa"><img src="/assets/img/logo_beyaz.png" alt="Mozaik Film" width="137" height="40"></a>
+    <nav class="lang" aria-label="Dil"><a href="/qr-menu/" hreflang="tr" lang="tr" title="Türkçe" aria-current="true">TR</a><a href="/en/qr-menu/" hreflang="en" lang="en" title="English">EN</a><a href="/ar/qr-menu/" hreflang="ar" lang="ar" title="العربية">AR</a></nav>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-    <nav class="nav" id="nav" aria-label="Ana menü"><a href="/hizmetler/">Tüm hizmetler</a><a href="/isler/">İşler</a><a href="/hakkimizda/">Hakkımızda</a><a href="/iletisim/">İletişim</a><a class="tel" href="tel:+905306264363">0 530 626 43 63</a><a class="wa" href="https://wa.me/905306264363?text=Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a></nav>
+    <nav class="nav" id="nav" aria-label="Ana menü"><a href="/hizmetler/">Tüm hizmetler</a><a href="/isler/">İşler</a><a href="/hakkimizda/">Hakkımızda</a><a href="/iletisim/">İletişim</a><a class="tel" href="tel:+905306264363" dir="ltr">0 530 626 43 63</a><a class="wa" href="https://wa.me/905306264363?text=Merhaba%20Mozaik%20Film%2C%20bir%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a></nav>
   </div>
   <nav class="snav" aria-label="Hizmetler"><div class="wrap"><a href="/sosyal-medya/" style="--sc:#6A33A6"><i></i>Sosyal medya</a><a href="/kurumsal-kimlik/" style="--sc:#D9457A"><i></i>Kurumsal kimlik</a><a href="/dijital-reklam/" style="--sc:#40A060"><i></i>Dijital reklam</a><a href="/kurumsal-tanitim/" style="--sc:#F07020"><i></i>Kurumsal tanıtım</a><a href="/reklam-filmi/" style="--sc:#6A33A6"><i></i>Reklam filmi</a><a href="/reels/" style="--sc:#E05080"><i></i>Reels</a><a href="/drone/" style="--sc:#40C0C0"><i></i>Drone ve FPV</a><a href="/fotograf/" style="--sc:#E8C21A"><i></i>Fotoğraf</a><a href="/3d/" style="--sc:#9030B0"><i></i>3D modelleme</a><a href="/promosyon-urunleri/" style="--sc:#90D030"><i></i>Promosyon ürünleri</a><a href="/acilis-organizasyonu/" style="--sc:#E05080"><i></i>Açılış organizasyonu</a><a href="/web-sitesi/" style="--sc:#3090C0"><i></i>Web sitesi</a><a href="/google-seo/" style="--sc:#40A060"><i></i>Google SEO</a><a href="/qr-menu/" style="--sc:#E8C21A" aria-current="page"><i></i>QR menü</a></div></nav>
 </header>
@@ -41,7 +43,7 @@
     <p class="crumb"><a href="/hizmetler/">Hizmetler</a></p>
     <h1>QR menü ve QR satış sayfası</h1>
     <p class="lead">Restoran, kafe ve oteller için fotoğraflı, çok dilli, fiyatı anında güncellenen QR menüler ve WhatsApp'tan sipariş alan satış sayfaları.</p>
-    <div class="btns"><a class="btn solid" href="https://wa.me/905306264363?text=Merhaba%20Mozaik%20Film%2C%20QR%20men%C3%BC%20ve%20QR%20sat%C4%B1%C5%9F%20sayfas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.4 1 2.5c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg> Teklif isteyin</a><a class="btn" href="tel:+905306264363">0 530 626 43 63</a></div>
+    <div class="btns"><a class="btn solid" href="https://wa.me/905306264363?text=Merhaba%20Mozaik%20Film%2C%20QR%20men%C3%BC%20ve%20QR%20sat%C4%B1%C5%9F%20sayfas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.4 1 2.5c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg> Teklif isteyin</a><a class="btn" href="tel:+905306264363" dir="ltr">0 530 626 43 63</a></div>
   </div>
 </section>
 
@@ -72,7 +74,7 @@
     <div class="btns">
       <a class="btn solid" href="https://wa.me/905306264363?text=Merhaba%20Mozaik%20Film%2C%20QR%20men%C3%BC%20ve%20QR%20sat%C4%B1%C5%9F%20sayfas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.4 1 2.5c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg> WhatsApp'tan yazın</a>
       <a class="btn" href="mailto:info@mozaikfilm.com.tr">info@mozaikfilm.com.tr</a>
-      <a class="btn" href="tel:+905306264363">0 530 626 43 63</a>
+      <a class="btn" href="tel:+905306264363" dir="ltr">0 530 626 43 63</a>
     </div>
   </div>
 </section>
@@ -94,7 +96,7 @@
     </div>
     <div>
       <h4>İletişim</h4>
-      <p><a href="tel:+905306264363">0 530 626 43 63</a></p>
+      <p><a href="tel:+905306264363" dir="ltr">0 530 626 43 63</a></p>
       <p><a href="mailto:info@mozaikfilm.com.tr">info@mozaikfilm.com.tr</a></p>
       <p><a href="mailto:bilgi@mozaikfilm.com.tr">bilgi@mozaikfilm.com.tr</a></p>
       <p><a href="https://www.instagram.com/mozaikfilm/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.youtube.com/@mozaikfilm" target="_blank" rel="noopener">YouTube</a></p>
@@ -103,6 +105,6 @@
   </div>
 </footer>
 <dialog class="lb" id="lb" aria-label="Video"><button class="x" type="button">Kapat</button><div class="frame"></div><div class="cap"></div></dialog>
-<script src="/assets/site.js?v=14" defer></script>
+<script src="/assets/site.js?v=15" defer></script>
 </body>
 </html>

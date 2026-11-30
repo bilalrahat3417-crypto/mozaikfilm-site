@@ -47,7 +47,7 @@
   if (menu && nav) menu.addEventListener('click', function () {
     var open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.textContent = open ? 'Kapat' : 'Menü';
+    menu.textContent = open ? (root.dataset.close || 'Kapat') : (root.dataset.menu || 'Menü');
   });
 
   /* ---------- video lightbox (YouTube) ---------- */
@@ -87,7 +87,7 @@
         var show = k === 'all' || it.getAttribute('data-k').split(' ').indexOf(k) > -1;
         it.hidden = !show; if (show) n++;
       });
-      if (count) count.textContent = n + ' iş gösteriliyor';
+      if (count) count.textContent = (root.dataset.count || '{n} iş gösteriliyor').replace('{n}', n);
     });
   }
 
@@ -129,7 +129,7 @@
       lens.querySelector('span').textContent = t.name;
       lens.setAttribute('data-yt', t.vid);
       lens.setAttribute('data-title', t.name);
-      lens.setAttribute('aria-label', t.name + ' videosunu oynat');
+      lens.setAttribute('aria-label', (root.dataset.play || '{t} videosunu oynat').replace('{t}', t.name));
       lens.hidden = false;
       lens.offsetWidth;
       lens.classList.add('on');
