@@ -118,6 +118,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 @media print{body{background:#fff;padding:0}.bar,.note,.add,.x,.steps{display:none!important}header.top{background:#fff;color:#000}.brandrow img{filter:invert(1)}section.blk{box-shadow:none;break-inside:avoid}}
 .pieces{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .pc{padding:10px;gap:0}.pc .th{width:112px}
+.rq{font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
 .pno{font-size:11.5px;font-weight:800;color:var(--mute);letter-spacing:.06em}
 .pc input.pr{font-size:14px;padding:8px 10px;font-weight:600}
 .tick{left:0;right:0;bottom:6px;height:8px;background:#fff}.tickl{left:0;width:22px;bottom:6px;height:8px;background:var(--purple)}
@@ -133,7 +134,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <div class="stripe"><i style="background:var(--purple)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i></div>
 <h1>Yayın Paketi Bilgi Formu</h1>
 <p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele aldık ve kurumsal bir yayın düzeni için ihtiyaç duyulan grafik parçalarını tespit ettik. Bu ihtiyaçları Mozaik Film olarak hazırlayacağız; parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
-<div class="steps"><span><b>1</b>İhtiyaçları inceleyin</span><span><b>2</b>Bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
+<div class="steps"><span><b>1</b>İhtiyaçları inceleyin</span><span><b>2</b>Gerekli bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
 </div></header>
 
 <div class="wrap">
@@ -144,6 +145,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <div class="bb"><div id="groups"></div></div>
 </section>
 
+<div class="note" style="border-left-color:var(--purple);margin-top:26px"><b>Gerekli bilgiler:</b> Aşağıdaki bölümlerdeki bilgiler, yukarıdaki parçaların hazırlanabilmesi için gereklidir. Her parçanın altında hangi bölümdeki bilgiye ihtiyaç duyduğu yazıyor.</div>
 <section class="blk" style="--c:var(--blue)">
 <div class="bh"><div class="bn">2</div><div><h2>Alt bant bilgileri</h2><p>Ekranda adı geçecek kişilerin adları ve bantta yazılacak unvanları. Unvanı bantta nasıl görmek istiyorsanız öyle yazın.</p></div></div>
 <div class="bb">
@@ -234,19 +236,19 @@ holiday:'<i class="st8"></i><i class="ec2" style="top:50%"></i>',memorial:'<i cl
 cover:'<i class="cv"></i><i class="cv2"></i>',sub:'<i class="sub"></i>',sonic:'<i class="wv"></i>',
 pj1:'<i class="pj">HALİLİYE<br>GÜNDEM</i><i class="pj2" style="background:var(--yellow)"></i>',pj2:'<i class="pj">BAŞKAN<br>SAHADA</i><i class="pj2" style="background:var(--orange)"></i>',pj3:'<i class="pj">ÜRETEN<br>BELEDİYE</i><i class="pj2" style="background:var(--green)"></i>',pj4:'<i class="pj">HALİLİYE’DEN<br>HİKÂYELER</i><i class="pj2" style="background:var(--pink)"></i>'};
 var G=[
-{t:'Kanal kimliği',c:'--purple',p:[['Açılış jeneriği','Logonun oluştuğu 8–10 sn’lik kanal girişi','logo'],['Kısa logo imzası','Film başı ve sonu için 2–3 sn','sig'],['Köşe logosu','Yayın boyunca sabit, şeffaf','bug'],['Kapanış kartı','Logo, hesaplar ve iletişim bilgileri','end'],['Ses logosu ve jenerik müzik','Logo ile duyulan imza ses','sonic']]},
-{t:'Program jenerikleri',c:'--orange',p:[['Haftalık bülten jeneriği','Haftanın çalışmalarının toplandığı bülten','pj1'],['Başkan programı jeneriği','Başkan’ın saha ziyaretleri','pj2'],['Proje serisi jeneriği','Yatırım ve üretim tesisleri','pj3'],['Hikâye serisi jeneriği','Vatandaş ve hizmet hikâyeleri','pj4']]},
-{t:'Ekran üstü grafikler',c:'--blue',p:[['Alt bant: isim ve unvan','Yöneticiler, müdürler, muhtarlar','lower'],['Başkan alt bandı','Başkan’a özel, imza logolu','lower2'],['Vatandaş alt bandı','Ad ve mahalle','lower3'],['Konum bandı','Mahalle ve proje yeri','loc'],['Konu başlık bandı','Haberin veya bölümün konusu','title'],['Haber bandı','Alttan kayan bilgi şeridi','ticker'],['Duyuru bandı','Önemli duyuru ve uyarılar','brk'],['Görüntü etiketi','“Drone çekimi”, “Arşiv”, “Temsilî görüntü”','tag']]},
-{t:'Tam ekran bilgi grafikleri',c:'--green',p:[['Rakam kartı','Sayıların animasyonla verilmesi','num'],['Harita ve konum','Projenin ilçedeki yeri','map'],['Proje künyesi','Yatırım, alan, süre, tarih','kunye'],['Alıntı kartı','Başkan’ın veya vatandaşın tek cümlesi','quote'],['Madde / liste kartı','Hizmetlerin sıralanması','list'],['Önce / sonra ekranı','Bölünmüş karşılaştırma','ba'],['Şantiye ilerleme bandı','“Yapım: %60” ilerleme çubuğu','progress'],['İletişim kartı','İletişim hattı ve QR kod','contact']]},
+{t:'Kanal kimliği',c:'--purple',p:[['Açılış jeneriği','Logonun oluştuğu 8–10 sn’lik kanal girişi','logo','Kurumsal kimlik formu (logo dosyası)'],['Kısa logo imzası','Film başı ve sonu için 2–3 sn','sig','Kurumsal kimlik formu (logo dosyası)'],['Köşe logosu','Yayın boyunca sabit, şeffaf','bug','Kurumsal kimlik formu (logo dosyası)'],['Kapanış kartı','Logo, hesaplar ve iletişim bilgileri','end','Bölüm 4'],['Ses logosu ve jenerik müzik','Logo ile duyulan imza ses','sonic','Bölüm 6']]},
+{t:'Program jenerikleri',c:'--orange',p:[['Haftalık bülten jeneriği','Haftanın çalışmalarının toplandığı bülten','pj1','Bölüm 3'],['Başkan programı jeneriği','Başkan’ın saha ziyaretleri','pj2','Bölüm 3'],['Proje serisi jeneriği','Yatırım ve üretim tesisleri','pj3','Bölüm 3'],['Hikâye serisi jeneriği','Vatandaş ve hizmet hikâyeleri','pj4','Bölüm 3']]},
+{t:'Ekran üstü grafikler',c:'--blue',p:[['Alt bant: isim ve unvan','Yöneticiler, müdürler, muhtarlar','lower','Bölüm 2'],['Başkan alt bandı','Başkan’a özel, imza logolu','lower2','Bölüm 2 ve imza logosu'],['Vatandaş alt bandı','Ad ve mahalle','lower3'],['Konum bandı','Mahalle ve proje yeri','loc','Bölüm 2 (mahalleler)'],['Konu başlık bandı','Haberin veya bölümün konusu','title'],['Haber bandı','Alttan kayan bilgi şeridi','ticker','Bölüm 4'],['Duyuru bandı','Önemli duyuru ve uyarılar','brk'],['Görüntü etiketi','“Drone çekimi”, “Arşiv”, “Temsilî görüntü”','tag']]},
+{t:'Tam ekran bilgi grafikleri',c:'--green',p:[['Rakam kartı','Sayıların animasyonla verilmesi','num','Proje bilgi formları'],['Harita ve konum','Projenin ilçedeki yeri','map'],['Proje künyesi','Yatırım, alan, süre, tarih','kunye','Proje bilgi formları'],['Alıntı kartı','Başkan’ın veya vatandaşın tek cümlesi','quote'],['Madde / liste kartı','Hizmetlerin sıralanması','list'],['Önce / sonra ekranı','Bölünmüş karşılaştırma','ba'],['Şantiye ilerleme bandı','“Yapım: %60” ilerleme çubuğu','progress','Proje bilgi formları'],['İletişim kartı','İletişim hattı ve QR kod','contact','Bölüm 4 (QR adresi)']]},
 {t:'Geçiş ve yayın akışı',c:'--teal',p:[['Geçiş (stinger)','Sahneler arası kurumsal geçiş','wipe'],['Bölüm kartı','Uzun filmlerde bölüm başlığı','chap'],['Ara jeneriği','“Birazdan” / “Devam ediyor”','bumper'],['Hareketli arka plan','Ekran ve sahne arkası için döngü','loop']]},
-{t:'Canlı yayın',c:'--pink',p:[['Yayın başlıyor ekranı','Geri sayımlı açılış ekranı','cd'],['Canlı yayın bandı','“CANLI” etiketi ve konu bandı','live'],['Program akışı kartı','Tören ve etkinlik programı','prog'],['Ara ve yayın sonu ekranı','Yayın arası ve kapanış','pause']]},
-{t:'Özel gün ve duyuru',c:'--yellow',p:[['Bayram ve kutlama şablonu','Özel gün takvimine göre','holiday'],['Anma ve başsağlığı şablonu','Sade, ölçülü tasarım','memorial'],['Davet kartı','Açılış, temel atma, etkinlik','invite'],['Duyuru kartı','Kısa duyuru ve hatırlatmalar','announce']]},
-{t:'Sosyal medya',c:'--magenta',p:[['Video kapak şablonu','Film ve Reels kapakları','cover'],['Altyazı stili','Sessiz izleme için kurumsal altyazı','sub']]}];
+{t:'Canlı yayın',c:'--pink',p:[['Yayın başlıyor ekranı','Geri sayımlı açılış ekranı','cd','Bölüm 6 (canlı yayın)'],['Canlı yayın bandı','“CANLI” etiketi ve konu bandı','live','Bölüm 6 (canlı yayın)'],['Program akışı kartı','Tören ve etkinlik programı','prog'],['Ara ve yayın sonu ekranı','Yayın arası ve kapanış','pause']]},
+{t:'Özel gün ve duyuru',c:'--yellow',p:[['Bayram ve kutlama şablonu','Özel gün takvimine göre','holiday','Bölüm 5'],['Anma ve başsağlığı şablonu','Sade, ölçülü tasarım','memorial','Bölüm 5'],['Davet kartı','Açılış, temel atma, etkinlik','invite'],['Duyuru kartı','Kısa duyuru ve hatırlatmalar','announce']]},
+{t:'Sosyal medya',c:'--magenta',p:[['Video kapak şablonu','Film ve Reels kapakları','cover','Bölüm 3'],['Altyazı stili','Sessiz izleme için kurumsal altyazı','sub']]}];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
 var gw=document.getElementById('groups'),no=0;
 G.forEach(function(g){gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
- g.p.forEach(function(p){no++;w.appendChild(el('<div class="pc"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div></div></div></div>'))});
+ g.p.forEach(function(p){no++;w.appendChild(el('<div class="pc"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div>'+(p[3]?'<div class="rq">Gerekli bilgi: '+esc(p[3])+'</div>':'')+'</div></div></div>'))});
  gw.appendChild(w)});
 document.getElementById('adet').textContent='Kurumsal bir yayın düzeni için belediyenizin ihtiyacı olan '+no+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
 // tablolar
