@@ -140,7 +140,7 @@ var S=[
 {id:'okculuk',t:'Açık okçuluk tesisi',c:'--orange',d:'Film: Tek ok (60 sn).',
  y:[['o1','Projede açık okçuluk alanı, kapalı spor salonu (basketbol, voleybol) ve minder sporları salonu (judo, güreş, tekvando) var.'],['o2','İhale tamamlandı, temel Mart 2026’da atıldı.'],['o3','Tesiste ulusal standartta müsabaka yapılabilecek.']],
  q:[['o_konum','Tesisin konumu (mahalle / adres)','t'],['o_proje','Mimari proje ve varsa render','s',DOSYA],['o_hat','Atış hattı sayısı ve atış mesafeleri','t'],['o_sporcu','Çekime katılabilecek lisanslı okçu (federasyon / il temsilciliği bağlantısı)','t'],['o_emniyet','Çekimde görev alacak emniyet sorumlusu / antrenör','t'],['o_acilis','Tahmini açılış tarihi','t'],['o_sor','Bu proje için irtibat kişisi (ad, telefon)','t']]},
-{id:'yayin',t:'Yayın paketi',f:'Yayın Paketi Bilgi Formu',c:'--blue',d:'Filmlerde ve canlı yayınlarda kullanılacak ortak grafikler: jenerik, alt bant, başlık bandı, rakam kartı, geçişler, köşe logosu, bitiş kartı. Her parça alfa kanallı (şeffaf zeminli) teslim edilir. Dosyaları bilgi@mozaikfilm.com.tr adresine ya da 0530 626 43 63 WhatsApp hattına iletebilirsiniz.',
+{id:'yayin',ayri:1,t:'Yayın paketi',f:'Yayın Paketi Bilgi Formu',c:'--blue',d:'Filmlerde ve canlı yayınlarda kullanılacak ortak grafikler: jenerik, alt bant, başlık bandı, rakam kartı, geçişler, köşe logosu, bitiş kartı. Her parça alfa kanallı (şeffaf zeminli) teslim edilir. Dosyaları bilgi@mozaikfilm.com.tr adresine ya da 0530 626 43 63 WhatsApp hattına iletebilirsiniz.',
  y:[],
  q:[['h1','İhtiyaç duyulan parçalar','h'],['parca','Hangi parçalara ihtiyacınız var? (birden fazla seçebilirsiniz)','c',['Açılış jeneriği','Alt bant (isim + unvan)','Proje / haber başlık bandı','Rakam kartı (sayı animasyonu)','Harita pini (mahalle / konum)','Geçiş (bölüm arası)','Köşe logosu','Alıntı kartı','İletişim kartı (444 22 63)','Açılış / etkinlik davet kartı','Şantiye ilerleme bandı','Canlı yayın bandı','Bayram ve özel gün kartları','Kapanış kartı']],['parca_ek','Listede olmayan, ihtiyaç duyduğunuz parçalar','a'],
  ['h2','Mevcut tasarımlar','h'],['mevcut','Şu an kullandığınız alt bant, başlık ve sosyal medya şablon dosyaları','s',DOSYA],['begen','Beğendiğiniz ya da örnek aldığınız yayın grafikleri (kurum veya kanal adı, link)','a'],['istemiyor','Kullanılmasını istemediğiniz renk, efekt veya tarz','a'],
@@ -151,8 +151,8 @@ var S=[
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
 var box=document.getElementById('sections'),chips=document.getElementById('chips');
-S.forEach(function(s,i){
- chips.appendChild(el('<a href="#s-'+s.id+'">'+(i+1)+'. '+esc(s.t)+'</a>'));
+var ci=0;S.forEach(function(s,i){
+ if(!s.ayri)chips.appendChild(el('<a href="#s-'+s.id+'">'+(i+1)+'. '+esc(s.t)+'</a>'));
  var h='<section class="card" id="s-'+s.id+'" style="--c:var('+s.c+')"><div class="ch"><div class="sn">'+(i+1)+'</div><h2>'+esc(s.t)+'</h2><button type="button" class="lk" data-b="'+s.id+'">Bölüm linki</button></div><div class="cb"><p class="sd">'+esc(s.d)+'</p>';
  if(s.y.length){h+='<h3>Bildiklerimiz · teyit</h3>';s.y.forEach(function(r){var n=s.id+'_'+r[0];
   h+='<div class="tr"><div class="q">'+esc(r[1])+'</div><div class="pills"><label class="pill"><input type="radio" name="t_'+n+'" value="Doğru"><span>Doğru</span></label><label class="pill no"><input type="radio" name="t_'+n+'" value="Düzeltme var"><span>Düzeltme var</span></label></div><div class="fix" id="fx_'+n+'"><input type="text" id="tz_'+n+'" placeholder="Doğrusu nedir?"></div></div>'})}
@@ -172,6 +172,7 @@ S.forEach(function(s,i){
 // bölüm linki: ?b=asevi  ya da birden fazla: ?b=genclik,genel (bu sırayla gösterilir)
 var PL=(new URLSearchParams(location.search).get('b')||'').split(',').map(function(x){return x=='logo'?'genel':x}).filter(function(x,i,a){return a.indexOf(x)==i}).filter(function(x){return document.getElementById('s-'+x)});
 var P=PL.length?PL:null;
+if(!P)S.forEach(function(s){if(s.ayri)document.getElementById('s-'+s.id).style.display='none'});
 if(P){document.body.classList.add('only');
  S.forEach(function(s){if(P.indexOf(s.id)<0)document.getElementById('s-'+s.id).classList.add('hide')});
   P.forEach(function(id,i){var c=document.getElementById('s-'+id);box.appendChild(c);c.querySelector('.sn').textContent=i+1});
@@ -200,7 +201,7 @@ all().forEach(function(e){e.addEventListener('input',save);e.addEventListener('c
 function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
 function buildText(){
  var t='HALİLİYE BELEDİYESİ – '+document.querySelector('h1').textContent.toLocaleUpperCase('tr-TR')+'\n(Mozaik Film)\n';
- var L=P?P.map(function(id){return S.filter(function(s){return s.id==id})[0]}):S;
+ var L=P?P.map(function(id){return S.filter(function(s){return s.id==id})[0]}):S.filter(function(s){return !s.ayri});
  L.forEach(function(s,i){var b='';
   s.y.forEach(function(r){var n=s.id+'_'+r[0],c='';document.getElementsByName('t_'+n).forEach(function(x){if(x.checked)c=x.value});
    if(c)b+='- '+r[1]+' → '+(c=='Doğru'?'DOĞRU':'DÜZELTME: '+(v('tz_'+n)||'(yazılmadı)'))+'\n'});
