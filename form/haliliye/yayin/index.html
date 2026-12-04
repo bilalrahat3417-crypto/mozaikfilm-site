@@ -1,1 +1,297 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Haliliye Belediyesi · Mozaik Film</title><meta http-equiv="refresh" content="0; url=../?b=yayin"><script>location.replace('../?b=yayin')</script></head><body><a href="../?b=yayin">Forma git</a></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yayın Paketi İhtiyaç Formu · Haliliye Belediyesi · Mozaik Film</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B22;--ink2:#26262F;--line:#E4E2EB;--text:#1F1E26;--mute:#6B6979;--bg:#F4F3F7;
+--purple:#6A33A6;--blue:#2A7FB0;--green:#3A9358;--orange:#E0651A;--pink:#D9457A;--teal:#2FA6A6;--magenta:#9030B0;--yellow:#E8C21A}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:16px;padding-bottom:110px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--ink);color:#F3F1F7;position:relative;overflow:hidden}
+header.top .wrap{padding-top:24px;padding-bottom:34px;position:relative}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brandrow img{height:38px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9A7B8}
+.stripe{display:flex;height:5px;margin-top:20px;border-radius:3px;overflow:hidden}.stripe i{flex:1}
+h1{font-stretch:120%;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.06;margin:22px 0 10px;letter-spacing:-.01em}
+header.top p{margin:0;color:#D8D6E2;max-width:46rem;font-size:17px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.steps span{font-size:13.5px;font-weight:600;color:#E9E7F1;background:var(--ink2);border:1px solid #383845;border-radius:999px;padding:6px 13px}
+.steps b{color:var(--yellow);margin-right:6px}
+.note{background:#fff;border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:12px;padding:14px 16px;margin:22px 0;font-size:15px;color:#43414F}
+.note b{color:var(--text)}
+section.blk{background:#fff;border:1px solid var(--line);border-radius:18px;margin:18px 0;box-shadow:0 4px 16px rgba(27,27,34,.05);overflow:hidden}
+.bh{display:flex;gap:14px;align-items:flex-start;padding:20px 22px 16px;border-bottom:1px solid var(--line)}
+.bn{flex:none;width:38px;height:38px;border-radius:10px;background:var(--c);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.bh h2{margin:0;font-size:22px;font-stretch:115%;font-weight:800;line-height:1.15}
+.bh p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.bb{padding:8px 22px 22px}
+h3.g{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+h3.g:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pc{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#FCFBFE;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,background .15s}
+.pc.st-0{border-color:#9CCBAE;background:#F4FBF6}.pc.st-1{border-color:#E9B98F;background:#FFF8F2}.pc.st-2{border-color:#B9C6DA}.pc.st-3{opacity:.62}
+.pt{display:flex;gap:12px;align-items:center}
+.th{flex:none;width:104px;aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#3B3B47,#22222A);position:relative;overflow:hidden}
+.th *{position:absolute}
+.pn{font-weight:700;font-size:15.5px;line-height:1.25}
+.pd{font-size:13px;color:var(--mute);margin-top:2px;line-height:1.35}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;text-align:center;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:6px 2px;background:#fff;cursor:pointer;line-height:1.2}
+.seg input:checked+span{color:#fff;border-color:transparent}
+.seg label:nth-child(1) input:checked+span{background:var(--green)}
+.seg label:nth-child(2) input:checked+span{background:var(--orange)}
+.seg label:nth-child(3) input:checked+span{background:var(--blue)}
+.seg label:nth-child(4) input:checked+span{background:#8A889A}
+.seg input:focus-visible+span{outline:3px solid #9C99AD}
+.pc input.nt{font-size:13.5px;padding:8px 10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 0 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.sum span{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:#F0EFF5}
+label.f{display:block;margin:14px 0 0}
+label.f>span.lb{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.hint{font-weight:400;color:var(--mute);font-size:13.5px}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:15px;color:var(--text);background:#FBFAFD;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #B9B6CA;border-color:#8E8AA3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+.rows .row{display:grid;grid-template-columns:1fr 1fr 38px;gap:8px;margin-bottom:8px}
+.rows.r3 .row{grid-template-columns:1.1fr 1.4fr 1fr 38px}
+@media(max-width:680px){.rows .row,.rows.r3 .row{grid-template-columns:1fr 38px}.rows .row>*:not(.x){grid-column:1}.rows .row .x{grid-column:2;grid-row:1}}
+.x{border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:18px;color:var(--mute);padding:0}
+.add{margin-top:6px;background:#fff;border:1.5px dashed #B9B6CA;color:var(--text);border-radius:12px;padding:10px 16px;font-weight:700;font-size:14.5px;cursor:pointer}
+.add:hover{border-color:var(--purple);color:var(--purple)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:6px}
+.cards label{position:relative;display:block}
+.cards input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cards span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#FCFBFE;cursor:pointer;height:100%}
+.cards span b{display:block;font-size:15px}.cards span em{font-style:normal;font-size:13px;color:var(--mute)}
+.cards input:checked+span{border-color:var(--purple);background:#F5F0FB;box-shadow:inset 0 0 0 1px var(--purple)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(27,27,34,.09);z-index:9}
+.bar .wrap{display:flex;gap:8px;padding-top:11px;padding-bottom:11px;align-items:center;flex-wrap:wrap}
+button{font:inherit}
+.b1{background:var(--green);color:#fff;flex:1 1 220px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.b2{background:#EEEDF3;color:var(--text);border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.st{font-size:12.5px;color:var(--mute);flex:1 1 100%;margin:0}
+footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px}
+/* thumbnail parts */
+.lg{width:18px;height:18px;border-radius:50%;background:var(--yellow);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(232,194,26,.25)}
+.lw{height:9px;left:8px;width:58px;bottom:9px;background:#fff;border-left:4px solid var(--purple);border-radius:2px}
+.lw2{height:5px;left:12px;width:38px;bottom:20px;background:rgba(255,255,255,.55);border-radius:2px}
+.tb{left:0;right:0;top:7px;height:10px;background:var(--blue)}
+.bg{width:12px;height:12px;right:6px;top:6px;border-radius:3px;background:rgba(255,255,255,.75)}
+.nm{left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-weight:800;font-size:19px;font-stretch:120%}
+.pin{width:12px;height:12px;left:46%;top:30%;background:var(--pink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.road{left:10%;right:10%;top:62%;height:2px;background:rgba(255,255,255,.35)}
+.qt{left:14px;top:9px;color:var(--yellow);font-size:26px;font-weight:800;line-height:1}
+.ql{left:16px;right:16px;height:4px;background:rgba(255,255,255,.7);border-radius:2px}
+.wp{top:0;bottom:0;width:22px;transform:skewX(-18deg)}
+.ch{left:10px;right:10px;top:50%;height:2px;background:rgba(255,255,255,.45)}
+.chn{left:10px;top:12px;color:#fff;font-weight:800;font-size:12px}
+.lv{left:7px;top:7px;background:#E0322B;color:#fff;font-size:8px;font-weight:800;padding:2px 4px;border-radius:2px;letter-spacing:.08em}
+.pg{left:10px;right:10px;bottom:12px;height:6px;background:rgba(255,255,255,.2);border-radius:3px}
+.pgf{left:10px;width:48px;bottom:12px;height:6px;background:var(--green);border-radius:3px}
+.sp{top:0;bottom:0;left:50%;width:2px;background:#fff}
+.cd{left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid var(--orange);border-right-color:transparent}
+.qr{right:10px;bottom:9px;width:18px;height:18px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,#fff 0 3px,transparent 3px 5px);background-blend-mode:multiply;opacity:.9}
+.sub{left:22%;right:22%;bottom:8px;height:6px;background:rgba(0,0,0,.55);border-radius:2px}
+.cv{left:8px;top:8px;right:40%;height:12px;background:#fff;border-radius:2px}
+.cv2{left:8px;top:24px;width:30px;height:6px;background:var(--yellow);border-radius:2px}
+.ec{left:50%;top:38%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--yellow)}
+.ec2{left:28%;right:28%;top:66%;height:4px;background:rgba(255,255,255,.6);border-radius:2px}
+.lst{left:14px;width:44px;height:4px;background:rgba(255,255,255,.7);border-radius:2px}
+.dot{left:8px;width:4px;height:4px;background:var(--yellow);border-radius:50%}
+.st8{left:0;right:0;top:0;bottom:0;background:radial-gradient(circle at 30% 30%,rgba(232,194,26,.5),transparent 40%),radial-gradient(circle at 75% 70%,rgba(217,69,122,.5),transparent 40%)}
+.wv{left:10px;right:10px;top:50%;height:16px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--teal) 0 3px,transparent 3px 6px);-webkit-mask:linear-gradient(0deg,transparent 0 20%,#000 20% 80%,transparent 80%)}
+@media print{body{background:#fff;padding:0}.bar,.note,.add,.x,.steps{display:none!important}header.top{background:#fff;color:#000}.brandrow img{filter:invert(1)}section.blk{box-shadow:none;break-inside:avoid}}
+.pieces{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.pc{padding:10px;gap:0}.pc .th{width:112px}
+.pno{font-size:11.5px;font-weight:800;color:var(--mute);letter-spacing:.06em}
+.pc input.pr{font-size:14px;padding:8px 10px;font-weight:600}
+.tick{left:0;right:0;bottom:6px;height:8px;background:#fff}.tickl{left:0;width:22px;bottom:6px;height:8px;background:var(--purple)}
+.brk{left:0;right:0;bottom:14px;height:12px;background:#E0322B}.brkt{left:6px;bottom:16px;color:#fff;font-size:7px;font-weight:800;letter-spacing:.06em}
+.tg{right:6px;top:6px;background:rgba(0,0,0,.55);color:#fff;font-size:7px;font-weight:700;padding:2px 4px;border-radius:2px}
+.pj{left:10px;top:50%;transform:translateY(-50%);color:#fff;font-weight:800;font-size:11px;font-stretch:120%;line-height:1.05}
+.pj2{left:10px;bottom:10px;width:30px;height:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brandrow"><img src="/assets/img/logo_beyaz.png" alt="Mozaik Film"><div class="tag">Haliliye Belediyesi · Yayın paketi</div></div>
+<div class="stripe"><i style="background:var(--purple)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i></div>
+<h1>Yayın Paketi Bilgi Formu</h1>
+<p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele alıyoruz. Aşağıda hazırlayacağımız yayın paketinin tüm parçaları yer alıyor; bu parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
+<div class="steps"><span><b>1</b>Paketi inceleyin</span><span><b>2</b>Bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
+</div></header>
+
+<div class="wrap">
+<div class="note"><b>Nasıl çalışır:</b> Gri kutulu alanlar doldurulacak bilgiler; önceden yazılmış olanlar bizim önerimizdir, dilediğiniz gibi değiştirebilirsiniz. Satır ekleyip silebilirsiniz. Yazdıklarınız bu cihaza otomatik kaydedilir, sonra devam edebilirsiniz. Bitince <b>WhatsApp ile gönder</b>'e basın. Logo, renk ve yazı tipi dosyaları ayrıca <b>Kurumsal Kimlik</b> formunda isteniyor; dosyaları <b>bilgi@mozaikfilm.com.tr</b> adresine ya da <b>0530 626 43 63</b> WhatsApp hattına iletebilirsiniz.</div>
+
+<section class="blk" style="--c:var(--purple)">
+<div class="bh"><div class="bn">1</div><div><h2>Hazırlayacağımız yayın paketi</h2><p id="adet"></p></div></div>
+<div class="bb"><div id="groups"></div></div>
+</section>
+
+<section class="blk" style="--c:var(--blue)">
+<div class="bh"><div class="bn">2</div><div><h2>Alt bant bilgileri</h2><p>Ekranda adı geçecek kişilerin adları ve bantta yazılacak unvanları. Unvanı bantta nasıl görmek istiyorsanız öyle yazın.</p></div></div>
+<div class="bb">
+<h3 class="g" style="--gc:var(--blue)">Belediye yönetimi</h3><div class="rows" data-t="yonetim"></div><button type="button" class="add" data-add="yonetim">+ Kişi ekle</button>
+<h3 class="g" style="--gc:var(--blue)">Müdürlükler</h3><div class="rows" data-t="mudurluk"></div><button type="button" class="add" data-add="mudurluk">+ Müdürlük ekle</button>
+<h3 class="g" style="--gc:var(--blue)">Mahalle muhtarları</h3><div class="rows" data-t="muhtar"></div><button type="button" class="add" data-add="muhtar">+ Muhtar ekle</button>
+<label class="f"><span class="lb">Muhtar listesinin tamamı</span><select id="muhtar_liste"><option value="">Seçiniz</option><option>Listeyi ayrıca dosya olarak göndereceğiz</option><option>Yukarıya yazdık</option></select></label>
+<label class="f"><span class="lb">Başkan’ın resmî portre fotoğrafı <span class="hint">(yüksek çözünürlük)</span></span><select id="portre"><option value="">Seçiniz</option><option>Göndereceğiz</option><option>Gönderdik</option><option>Bizde yok, çekim yapılsın</option></select></label>
+</div>
+</section>
+
+<section class="blk" style="--c:var(--orange)">
+<div class="bh"><div class="bn">3</div><div><h2>Program ve seri adları</h2><p>Düzenli yayınlanacak içerikler için jenerik hazırlanacak. Önerdiğimiz adları değiştirebilir, yeni seri ekleyebilirsiniz.</p></div></div>
+<div class="bb"><div class="rows r3" data-t="program"></div><button type="button" class="add" data-add="program">+ Seri ekle</button></div>
+</section>
+
+<section class="blk" style="--c:var(--green)">
+<div class="bh"><div class="bn">4</div><div><h2>İletişim, haber bandı ve kapanış kartı</h2><p>Kapanış kartında, iletişim kartında ve alttan kayan haber bandında yer alacak bilgiler.</p></div></div>
+<div class="bb"><div class="grid2">
+<label class="f"><span class="lb">İletişim hattı</span><input type="text" id="tel" value="444 22 63"></label>
+<label class="f"><span class="lb">WhatsApp hattı</span><input type="text" id="wa"></label>
+<label class="f"><span class="lb">Web sitesi</span><input type="text" id="web"></label>
+<label class="f"><span class="lb">E-posta</span><input type="text" id="eposta"></label>
+<label class="f"><span class="lb">Instagram</span><input type="text" id="ig" value="@haliliyebld"></label>
+<label class="f"><span class="lb">Başkan’ın Instagram hesabı</span><input type="text" id="igb" value="@mcanpolatnet"></label>
+<label class="f"><span class="lb">Facebook</span><input type="text" id="fb"></label>
+<label class="f"><span class="lb">X (Twitter)</span><input type="text" id="x"></label>
+<label class="f"><span class="lb">YouTube</span><input type="text" id="yt"></label>
+<label class="f"><span class="lb">QR kodun açacağı adres <span class="hint">(e-belediye, başvuru sayfası vb.)</span></span><input type="text" id="qr"></label>
+</div>
+<label class="f"><span class="lb">Haber bandında sürekli yer alacak bilgiler <span class="hint">(her satıra bir bilgi)</span></span><textarea id="ticker"></textarea></label>
+<label class="f"><span class="lb">Grafiklerde kullanılacak sloganlar <span class="hint">(her satıra bir slogan)</span></span><textarea id="slogan">Dayanışmanın ve paylaşmanın kalbi Haliliye
+Üreten Belediye</textarea></label>
+</div>
+</section>
+
+<section class="blk" style="--c:var(--pink)">
+<div class="bh"><div class="bn">5</div><div><h2>Özel gün takvimi</h2><p>Özel gün şablonları bu listeye göre hazırlanacak. Paylaşım yapmadığınız günleri silin, yerel günleri ekleyin.</p></div></div>
+<div class="bb"><div class="rows" data-t="gun"></div><button type="button" class="add" data-add="gun">+ Gün ekle</button></div>
+</section>
+
+<section class="blk" style="--c:var(--teal)">
+<div class="bh"><div class="bn">6</div><div><h2>Teknik bilgiler</h2><p>Dosyaların sizin ekibiniz tarafından da sorunsuz kullanılabilmesi için.</p></div></div>
+<div class="bb"><div class="grid2">
+<label class="f"><span class="lb">Grafikleri kim kullanacak?</span><select id="kim"><option value="">Seçiniz</option><option>Yalnızca Mozaik Film</option><option>Belediyenin ekibi de kullanacak</option></select></label>
+<label class="f"><span class="lb">Ekibinizin kullandığı kurgu programı</span><input type="text" id="kurgu"></label>
+<label class="f"><span class="lb">Alt bantları ekibiniz kendisi düzenleyebilsin mi?</span><select id="duzen"><option value="">Seçiniz</option><option>Evet, düzenlenebilir şablon olsun</option><option>Hayır, hazır teslim edilsin</option></select></label>
+<label class="f"><span class="lb">Canlı yayın platformu ve yayın yazılımı</span><input type="text" id="canli"></label>
+<label class="f"><span class="lb">LED / salon ekranı ölçüleri <span class="hint">(piksel)</span></span><input type="text" id="led"></label>
+<label class="f"><span class="lb">Mevcut jenerik müziğiniz</span><select id="muzik"><option value="">Seçiniz</option><option>Var, göndereceğiz</option><option>Yok</option></select></label>
+<label class="f"><span class="lb">Mevcut alt bant ve şablon dosyalarınız</span><select id="mevcut"><option value="">Seçiniz</option><option>Göndereceğiz</option><option>Bizde yok</option></select></label>
+<label class="f"><span class="lb">Paketin ihtiyaç duyulduğu tarih</span><input type="date" id="tarih"></label>
+</div>
+<label class="f"><span class="lb">Bu konuda irtibat kişisi <span class="hint">(ad, telefon)</span></span><input type="text" id="irtibat"></label>
+</div>
+</section>
+
+<section class="blk" style="--c:var(--magenta)">
+<div class="bh"><div class="bn">7</div><div><h2>Sizin eklemek istedikleriniz</h2><p>Pakette olmasını istediğiniz başka parçalar veya iletmek istediğiniz notlar.</p></div></div>
+<div class="bb"><div class="rows" data-t="ek"></div><button type="button" class="add" data-add="ek">+ Ekle</button>
+<label class="f"><span class="lb">Notlarınız</span><textarea id="notlar"></textarea></label></div>
+</section>
+
+<footer class="ft">Hazırlayan: <b>Mozaik Film</b> · 15 yıldır Şanlıurfa'da · mozaikfilm.com.tr</footer>
+</div>
+
+<div class="bar"><div class="wrap">
+<button class="b1" onclick="go()">WhatsApp ile gönder</button>
+<button class="b2" onclick="kop()">Metni kopyala</button>
+<button class="b2" onclick="mail()">E-posta</button>
+<button class="b2" onclick="window.print()">Yazdır / PDF</button>
+<p class="st" id="st">Yazdıklarınız bu cihaza otomatik kaydediliyor.</p>
+</div></div>
+
+<script>
+var WA='905306264363',MAIL='bilgi@mozaikfilm.com.tr',KEY='haliliye_yayin_v3';
+var T={
+logo:'<i class="lg"></i>',sig:'<i class="lg" style="width:12px;height:12px"></i><i class="ec2" style="top:70%"></i>',end:'<i class="ec"></i><i class="ec2"></i>',bug:'<i class="bg"></i>',
+lower:'<i class="lw2"></i><i class="lw"></i>',lower2:'<i class="lw2" style="width:48px"></i><i class="lw" style="width:72px;border-left-color:var(--yellow)"></i>',lower3:'<i class="lw2" style="width:30px"></i><i class="lw" style="width:50px;border-left-color:var(--teal)"></i>',loc:'<i class="lw" style="width:46px;border-left-color:var(--pink)"></i>',
+title:'<i class="tb"></i>',ticker:'<i class="tick"></i><i class="tickl"></i>',brk:'<i class="brk"></i><i class="brkt">DUYURU</i>',tag:'<i class="tg">DRONE ÇEKİMİ</i>',
+num:'<i class="nm">143</i>',map:'<i class="road"></i><i class="pin"></i>',quote:'<i class="qt">“</i><i class="ql" style="top:22px"></i><i class="ql" style="top:30px;right:34px"></i>',
+list:'<i class="dot" style="top:12px"></i><i class="lst" style="top:12px"></i><i class="dot" style="top:22px"></i><i class="lst" style="top:22px"></i><i class="dot" style="top:32px"></i><i class="lst" style="top:32px;width:30px"></i>',
+contact:'<i class="lw" style="width:52px;border-left-color:var(--green)"></i><i class="qr"></i>',kunye:'<i class="cv" style="right:20%"></i><i class="ql" style="top:24px;left:8px;right:30%"></i><i class="ql" style="top:32px;left:8px;right:45%"></i>',
+wipe:'<i class="wp" style="left:24px;background:var(--purple)"></i><i class="wp" style="left:44px;background:var(--yellow)"></i><i class="wp" style="left:64px;background:var(--teal)"></i>',chap:'<i class="chn">BÖLÜM 2</i><i class="ch"></i>',loop:'<i class="st8"></i>',
+bumper:'<i class="st8"></i><i class="chn" style="top:40%">BİRAZDAN</i>',live:'<i class="lv">CANLI</i><i class="lw"></i>',cd:'<i class="cd"></i>',prog:'<i class="ql" style="top:10px"></i><i class="ql" style="top:19px;right:30px"></i><i class="ql" style="top:28px;right:24px"></i><i class="ql" style="top:37px;right:40px"></i>',
+pause:'<i class="ec"></i><i class="chn" style="top:auto;bottom:8px;left:36%">ARA</i>',progress:'<i class="pg"></i><i class="pgf"></i><i class="cv" style="right:45%"></i>',ba:'<i class="sp"></i>',
+holiday:'<i class="st8"></i><i class="ec2" style="top:50%"></i>',memorial:'<i class="ec2" style="top:46%;background:rgba(255,255,255,.4)"></i>',invite:'<i class="cv"></i><i class="cv2"></i>',announce:'<i class="tb" style="background:var(--orange)"></i><i class="ql" style="top:26px"></i>',
+cover:'<i class="cv"></i><i class="cv2"></i>',sub:'<i class="sub"></i>',sonic:'<i class="wv"></i>',
+pj1:'<i class="pj">HALİLİYE<br>GÜNDEM</i><i class="pj2" style="background:var(--yellow)"></i>',pj2:'<i class="pj">BAŞKAN<br>SAHADA</i><i class="pj2" style="background:var(--orange)"></i>',pj3:'<i class="pj">ÜRETEN<br>BELEDİYE</i><i class="pj2" style="background:var(--green)"></i>',pj4:'<i class="pj">HALİLİYE’DEN<br>HİKÂYELER</i><i class="pj2" style="background:var(--pink)"></i>'};
+var G=[
+{t:'Kanal kimliği',c:'--purple',p:[['Açılış jeneriği','Logonun oluştuğu 8–10 sn’lik kanal girişi','logo'],['Kısa logo imzası','Film başı ve sonu için 2–3 sn','sig'],['Köşe logosu','Yayın boyunca sabit, şeffaf','bug'],['Kapanış kartı','Logo, hesaplar ve iletişim bilgileri','end'],['Ses logosu ve jenerik müzik','Logo ile duyulan imza ses','sonic']]},
+{t:'Program jenerikleri',c:'--orange',p:[['Haftalık bülten jeneriği','Haftanın çalışmalarının toplandığı bülten','pj1'],['Başkan programı jeneriği','Başkan’ın saha ziyaretleri','pj2'],['Proje serisi jeneriği','Yatırım ve üretim tesisleri','pj3'],['Hikâye serisi jeneriği','Vatandaş ve hizmet hikâyeleri','pj4']]},
+{t:'Ekran üstü grafikler',c:'--blue',p:[['Alt bant: isim ve unvan','Yöneticiler, müdürler, muhtarlar','lower'],['Başkan alt bandı','Başkan’a özel, imza logolu','lower2'],['Vatandaş alt bandı','Ad ve mahalle','lower3'],['Konum bandı','Mahalle ve proje yeri','loc'],['Konu başlık bandı','Haberin veya bölümün konusu','title'],['Haber bandı','Alttan kayan bilgi şeridi','ticker'],['Duyuru bandı','Önemli duyuru ve uyarılar','brk'],['Görüntü etiketi','“Drone çekimi”, “Arşiv”, “Temsilî görüntü”','tag']]},
+{t:'Tam ekran bilgi grafikleri',c:'--green',p:[['Rakam kartı','Sayıların animasyonla verilmesi','num'],['Harita ve konum','Projenin ilçedeki yeri','map'],['Proje künyesi','Yatırım, alan, süre, tarih','kunye'],['Alıntı kartı','Başkan’ın veya vatandaşın tek cümlesi','quote'],['Madde / liste kartı','Hizmetlerin sıralanması','list'],['Önce / sonra ekranı','Bölünmüş karşılaştırma','ba'],['Şantiye ilerleme bandı','“Yapım: %60” ilerleme çubuğu','progress'],['İletişim kartı','İletişim hattı ve QR kod','contact']]},
+{t:'Geçiş ve yayın akışı',c:'--teal',p:[['Geçiş (stinger)','Sahneler arası kurumsal geçiş','wipe'],['Bölüm kartı','Uzun filmlerde bölüm başlığı','chap'],['Ara jeneriği','“Birazdan” / “Devam ediyor”','bumper'],['Hareketli arka plan','Ekran ve sahne arkası için döngü','loop']]},
+{t:'Canlı yayın',c:'--pink',p:[['Yayın başlıyor ekranı','Geri sayımlı açılış ekranı','cd'],['Canlı yayın bandı','“CANLI” etiketi ve konu bandı','live'],['Program akışı kartı','Tören ve etkinlik programı','prog'],['Ara ve yayın sonu ekranı','Yayın arası ve kapanış','pause']]},
+{t:'Özel gün ve duyuru',c:'--yellow',p:[['Bayram ve kutlama şablonu','Özel gün takvimine göre','holiday'],['Anma ve başsağlığı şablonu','Sade, ölçülü tasarım','memorial'],['Davet kartı','Açılış, temel atma, etkinlik','invite'],['Duyuru kartı','Kısa duyuru ve hatırlatmalar','announce']]},
+{t:'Sosyal medya',c:'--magenta',p:[['Video kapak şablonu','Film ve Reels kapakları','cover'],['Altyazı stili','Sessiz izleme için kurumsal altyazı','sub']]}];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+var gw=document.getElementById('groups'),no=0;
+G.forEach(function(g){gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
+ g.p.forEach(function(p){no++;w.appendChild(el('<div class="pc"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div></div></div></div>'))});
+ gw.appendChild(w)});
+document.getElementById('adet').textContent='Belediye yayınlarının tamamında kullanılacak '+no+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
+// tablolar
+var TB={
+yonetim:{f:[['ad','Ad soyad'],['un','Bantta yazacak unvan']],d:[{ad:'Mehmet Canpolat',un:'Haliliye Belediye Başkanı'},{ad:'',un:'Belediye Başkan Yardımcısı'},{ad:'',un:'Belediye Başkan Yardımcısı'}]},
+mudurluk:{f:[['ad','Müdürlüğün adı'],['un','Müdürün adı soyadı']],d:[{ad:'Kültür ve Sosyal İşler Müdürlüğü',un:''},{ad:'Sosyal Yardım İşleri Müdürlüğü',un:''},{ad:'Temizlik İşleri Müdürlüğü',un:''},{ad:'Fen İşleri Müdürlüğü',un:''},{ad:'Park ve Bahçeler Müdürlüğü',un:''},{ad:'Zabıta Müdürlüğü',un:''},{ad:'Basın Yayın ve Halkla İlişkiler Müdürlüğü',un:''}]},
+muhtar:{f:[['ad','Mahalle'],['un','Muhtarın adı soyadı']],d:[{ad:'Bahçelievler',un:''},{ad:'Dağeteği',un:''},{ad:'Karşıyaka',un:''}]},
+program:{f:[['ad','Seri adı'],['ac','İçeriği'],['gun','Yayın sıklığı']],d:[{ad:'Haliliye Gündem',ac:'Haftanın çalışmalarının özeti',gun:'Haftalık'},{ad:'Başkan Sahada',ac:'Başkan’ın saha ziyaretleri ve projeler',gun:''},{ad:'Üreten Belediye',ac:'Yatırımlar ve üretim tesisleri',gun:''},{ad:'Haliliye’den Hikâyeler',ac:'Vatandaş ve hizmet hikâyeleri',gun:''}]},
+gun:{f:[['ad','Özel gün'],['un','Tarih']],d:[{ad:'Yılbaşı',un:'1 Ocak'},{ad:'Çanakkale Zaferi ve Şehitleri Anma Günü',un:'18 Mart'},{ad:'Şanlıurfa’nın Kurtuluşu',un:'11 Nisan'},{ad:'Ulusal Egemenlik ve Çocuk Bayramı',un:'23 Nisan'},{ad:'Emek ve Dayanışma Günü',un:'1 Mayıs'},{ad:'Anneler Günü',un:'Mayıs, 2. pazar'},{ad:'Atatürk’ü Anma, Gençlik ve Spor Bayramı',un:'19 Mayıs'},{ad:'Babalar Günü',un:'Haziran, 3. pazar'},{ad:'Demokrasi ve Millî Birlik Günü',un:'15 Temmuz'},{ad:'Zafer Bayramı',un:'30 Ağustos'},{ad:'Cumhuriyet Bayramı',un:'29 Ekim'},{ad:'Atatürk’ü Anma Günü',un:'10 Kasım'},{ad:'Öğretmenler Günü',un:'24 Kasım'},{ad:'Dünya Engelliler Günü',un:'3 Aralık'},{ad:'Ramazan Bayramı',un:'Dinî takvime göre'},{ad:'Kurban Bayramı',un:'Dinî takvime göre'},{ad:'Kandiller',un:'Dinî takvime göre'},{ad:'Hicri Yılbaşı ve Aşure',un:'Dinî takvime göre'}]},
+ek:{f:[['ad','Parça / konu'],['un','Açıklama']],d:[]}};
+var data={};
+function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
+ Object.keys(TB).forEach(function(k){data[k]=o&&o.data&&o.data[k]?o.data[k]:JSON.parse(JSON.stringify(TB[k].d))});
+ if(o&&o.f)fixed().forEach(function(e){if(e.id&&e.id in o.f)e.value=o.f[e.id]})}
+function draw(k){var w=document.querySelector('.rows[data-t='+k+']'),f=TB[k].f;
+ w.className='rows'+(f.length==3?' r3':'');
+ w.innerHTML=data[k].map(function(r,i){return '<div class="row">'+f.map(function(c){return '<input type="text" data-k="'+k+'" data-i="'+i+'" data-f="'+c[0]+'" placeholder="'+esc(c[1])+'" value="'+esc(r[c[0]]||'')+'">'}).join('')+'<button type="button" class="x" title="Sil" data-del="'+k+'" data-i="'+i+'">×</button></div>'}).join('')||'<p class="hint" style="margin:0 0 4px">Henüz eklenmedi.</p>';
+ w.querySelectorAll('input').forEach(function(e){e.addEventListener('input',function(){data[k][+e.dataset.i][e.dataset.f]=e.value;save()})});
+ w.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){data[k].splice(+b.dataset.i,1);draw(k);save()})})}
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.add,r={};TB[k].f.forEach(function(c){r[c[0]]=''});data[k].push(r);draw(k);save();var ins=document.querySelectorAll('.rows[data-t='+k+'] input');if(ins.length)ins[ins.length-TB[k].f.length].focus()})});
+function fixed(){return document.querySelectorAll('input[id],textarea[id],select[id]')}
+function save(){var o={data:data,f:{}};fixed().forEach(function(e){o.f[e.id]=e.value});
+ try{localStorage.setItem(KEY,JSON.stringify(o));document.getElementById('st').textContent='Kaydedildi · '+new Date().toLocaleTimeString('tr-TR')}catch(x){}}
+load();Object.keys(TB).forEach(draw);
+fixed().forEach(function(e){e.addEventListener('input',save);e.addEventListener('change',save)});
+function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
+function tbl(k,title,fmt){var L=data[k].filter(function(r){return Object.keys(r).some(function(x){return r[x]})});return L.length?'\n'+title+'\n'+L.map(fmt).join('\n')+'\n':''}
+function buildText(){var t='HALİLİYE BELEDİYESİ – YAYIN PAKETİ BİLGİ FORMU\n(Mozaik Film)\n';
+ t+=tbl('yonetim','BELEDİYE YÖNETİMİ (ALT BANT)',function(r){return '- '+(r.ad||'?')+' — '+(r.un||'')});
+ t+=tbl('mudurluk','MÜDÜRLÜKLER',function(r){return '- '+(r.ad||'?')+' — '+(r.un||'?')});
+ t+=tbl('muhtar','MUHTARLAR',function(r){return '- '+(r.ad||'?')+' — '+(r.un||'?')});
+ if(v('muhtar_liste'))t+='Muhtar listesi: '+v('muhtar_liste')+'\n';if(v('portre'))t+='Başkan portresi: '+v('portre')+'\n';
+ t+=tbl('program','PROGRAM VE SERİ ADLARI',function(r){return '- '+(r.ad||'?')+(r.ac?' | '+r.ac:'')+(r.gun?' | '+r.gun:'')});
+ var F=[['İletişim hattı','tel'],['WhatsApp','wa'],['Web','web'],['E-posta','eposta'],['Instagram','ig'],['Başkan Instagram','igb'],['Facebook','fb'],['X','x'],['YouTube','yt'],['QR adresi','qr'],['Haber bandı','ticker'],['Sloganlar','slogan']];
+ var D='';F.forEach(function(f){if(v(f[1]))D+=f[0]+': '+v(f[1]).replace(/\n/g,' / ')+'\n'});if(D)t+='\nİLETİŞİM VE BANT BİLGİLERİ\n'+D;
+ t+=tbl('gun','ÖZEL GÜN TAKVİMİ',function(r){return '- '+(r.ad||'?')+(r.un?' ('+r.un+')':'')});
+ var K=[['Kim kullanacak','kim'],['Kurgu programı','kurgu'],['Düzenlenebilir alt bant','duzen'],['Canlı yayın','canli'],['LED ekran','led'],['Jenerik müzik','muzik'],['Mevcut şablonlar','mevcut'],['İhtiyaç tarihi','tarih'],['İrtibat','irtibat']];
+ D='';K.forEach(function(f){if(v(f[1]))D+=f[0]+': '+v(f[1])+'\n'});if(D)t+='\nTEKNİK\n'+D;
+ t+=tbl('ek','EKLEMEK İSTEDİKLERİMİZ',function(r){return '- '+(r.ad||'?')+(r.un?': '+r.un:'')});
+ if(v('notlar'))t+='\nNotlar: '+v('notlar')+'\n';return t}
+function go(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(buildText()),'_blank')}
+function mail(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Haliliye Belediyesi – Yayın Paketi Bilgi Formu')+'&body='+encodeURIComponent(buildText())}
+function kop(){var t=buildText();function done(){document.getElementById('st').textContent='Form metni kopyalandı.'}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();done()}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,fb)}else fb()}
+</script>
+</body>
+</html>
