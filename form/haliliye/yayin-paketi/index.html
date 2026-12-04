@@ -146,7 +146,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <section class="blk" style="--c:var(--purple)">
 <div class="bh"><div class="bn">1</div><div><h2>Yapılacak yayın paketi</h2><p id="adet"></p></div></div>
 <div class="bb">
-<div class="note" style="margin:16px 0 4px;border-left-color:var(--green)"><b>Teslim şekli:</b> Yazısı belli olan parçalar <b>hazır teslim</b> edilir (3D yazı dahil, şeffaf zeminli). Yazısı her seferinde değişen parçalar <b>boş bant</b> olarak teslim edilir: 3D giriş, uzatılabilir bekleme ve 3D çıkış; yazıyı ekibiniz Premiere Pro veya After Effects’te ekler. Dosyalar bu programlarda doğrudan kullanılabilecek şeffaf zeminli formatta (ProRes 4444) verilir; her boş bantla birlikte yazının yerini, yazı tipini ve boyutunu gösteren kullanım kılavuzu ve hazır yazı ayarları bulunur.</div>
+<div class="note" style="margin:16px 0 4px;border-left-color:var(--green)"><b>Teslim şekli:</b> Yazısı belli olan parçalar <b>hazır teslim</b> edilir; Premiere’de sekansa sürüklemeniz yeterlidir. Yazısı değişen parçalar <b>boş bant</b> olarak, 5, 10 ve 15 saniyelik hazır sürelerle verilir. Bunlar için yazıları önceden yerleştirilmiş bir <b>Premiere proje dosyası</b> teslim edilir: bandı kopyalayıp kendi kurgunuza yapıştırır, yazıya çift tıklayıp değiştirirsiniz. Kurulum gerektirmez; tüm dosyalar şeffaf zeminli ProRes 4444’tür ve kısa bir kullanım videosuyla birlikte gelir.</div>
 <div id="groups"></div>
 <div class="part"><div class="partt">Ekstra istediğiniz parça var mı?</div><div class="partd">Pakette görmek istediğiniz başka bir parça varsa aşağıya ekleyin; satır ekleyip silebilirsiniz.</div></div>
 <div class="rows" data-t="ek" style="margin-top:12px"></div><button type="button" class="add" data-add="ek">+ Parça ekle</button></div>
@@ -195,9 +195,9 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <section class="blk" style="--c:var(--teal)">
 <div class="bh"><div class="bn">6</div><div><h2>Teknik bilgiler</h2><p>Dosyaların sizin ekibiniz tarafından da sorunsuz kullanılabilmesi için.</p></div></div>
 <div class="bb"><div class="grid2">
-<label class="f"><span class="lb">Grafikleri kim kullanacak?</span><select id="kim"><option value="">Seçiniz</option><option>Yalnızca Mozaik Film</option><option>Belediyenin ekibi de kullanacak</option></select></label>
 <label class="f"><span class="lb">Ekibinizin kullandığı kurgu programı</span><input type="text" id="kurgu" value="Premiere Pro, After Effects"></label>
-<label class="f"><span class="lb">Alt bantları ekibiniz kendisi düzenleyebilsin mi?</span><select id="duzen"><option value="">Seçiniz</option><option>Evet, düzenlenebilir şablon olsun</option><option>Hayır, hazır teslim edilsin</option></select></label>
+<label class="f"><span class="lb">Premiere Pro sürümünüz</span><input type="text" id="surum" placeholder="Örn. 2025"></label>
+<label class="f"><span class="lb">Sekans ayarlarınız <span class="hint">(çözünürlük ve kare hızı)</span></span><input type="text" id="sekans" placeholder="Örn. 1920×1080, 25 fps"></label>
 <label class="f"><span class="lb">Canlı yayın platformu ve yayın yazılımı</span><input type="text" id="canli"></label>
 <label class="f"><span class="lb">LED / salon ekranı ölçüleri <span class="hint">(piksel)</span></span><input type="text" id="led"></label>
 <label class="f"><span class="lb">Mevcut jenerik müziğiniz</span><select id="muzik"><option value="">Seçiniz</option><option>Var, göndereceğiz</option><option>Yok</option></select></label>
@@ -292,7 +292,7 @@ if(v('portre'))t+='Başkan portresi: '+v('portre')+'\n';
  var F=[['İletişim hattı','tel'],['WhatsApp','wa'],['Web','web'],['E-posta','eposta'],['Instagram','ig'],['Başkan Instagram','igb'],['Facebook','fb'],['X','x'],['YouTube','yt'],['QR adresi','qr'],['Haber bandı','ticker'],['Sloganlar','slogan']];
  var D='';F.forEach(function(f){if(v(f[1]))D+=f[0]+': '+v(f[1]).replace(/\n/g,' / ')+'\n'});if(D)t+='\nİLETİŞİM VE BANT BİLGİLERİ\n'+D;
  t+=tbl('gun','ÖZEL GÜN TAKVİMİ',function(r){return '- '+(r.ad||'?')+(r.un?' ('+r.un+')':'')});
- var K=[['Kim kullanacak','kim'],['Kurgu programı','kurgu'],['Düzenlenebilir alt bant','duzen'],['Canlı yayın','canli'],['LED ekran','led'],['Jenerik müzik','muzik'],['Mevcut şablonlar','mevcut'],['İhtiyaç tarihi','tarih'],['İrtibat','irtibat']];
+ var K=[['Kurgu programı','kurgu'],['Premiere sürümü','surum'],['Sekans ayarları','sekans'],['Canlı yayın','canli'],['LED ekran','led'],['Jenerik müzik','muzik'],['Mevcut şablonlar','mevcut'],['İhtiyaç tarihi','tarih'],['İrtibat','irtibat']];
  D='';K.forEach(function(f){if(v(f[1]))D+=f[0]+': '+v(f[1])+'\n'});if(D)t+='\nTEKNİK\n'+D;
  t+=tbl('ek','EKSTRA İSTEDİĞİMİZ PARÇALAR',function(r){return '- '+(r.ad||'?')+(r.un?': '+r.un:'')});
  if(v('notlar'))t+='\nNotlar: '+v('notlar')+'\n';return t}
