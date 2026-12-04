@@ -119,6 +119,8 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 .pieces{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .pc{padding:10px;gap:0}.pc .th{width:112px}
 .rq{font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
+.part{margin:26px 0 4px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff}.part:first-child{margin-top:14px}.partt{font-weight:800;font-size:18px;font-stretch:115%}.partd{font-size:13.5px;color:#C9C7D6}
+.pc.ex{background:#fff}
 .pno{font-size:11.5px;font-weight:800;color:var(--mute);letter-spacing:.06em}
 .pc input.pr{font-size:14px;padding:8px 10px;font-weight:600}
 .tick{left:0;right:0;bottom:6px;height:8px;background:#fff}.tickl{left:0;width:22px;bottom:6px;height:8px;background:var(--purple)}
@@ -133,16 +135,18 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <div class="brandrow"><img src="/assets/img/logo_beyaz.png" alt="Mozaik Film"><div class="tag">Haliliye Belediyesi · Yayın paketi</div></div>
 <div class="stripe"><i style="background:var(--purple)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i></div>
 <h1>Yayın Paketi Bilgi Formu</h1>
-<p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele aldık ve kurumsal bir yayın düzeni için ihtiyaç duyulan grafik parçalarını tespit ettik. Bu ihtiyaçları Mozaik Film olarak hazırlayacağız; parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
-<div class="steps"><span><b>1</b>İhtiyaçları inceleyin</span><span><b>2</b>Gerekli bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
+<p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele alıyoruz. Aşağıda Mozaik Film olarak hazırlayacağımız yayın paketi yer alıyor; parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
+<div class="steps"><span><b>1</b>Paketi inceleyin</span><span><b>2</b>Ekstra parça ekleyin</span><span><b>3</b>Gerekli bilgileri doldurun</span><span><b>4</b>Gönderin</span></div>
 </div></header>
 
 <div class="wrap">
 <div class="note"><b>Nasıl çalışır:</b> Gri kutulu alanlar doldurulacak bilgiler; önceden yazılmış olanlar bizim önerimizdir, dilediğiniz gibi değiştirebilirsiniz. Satır ekleyip silebilirsiniz. Yazdıklarınız bu cihaza otomatik kaydedilir, sonra devam edebilirsiniz. Bitince <b>WhatsApp ile gönder</b>'e basın. Logo, renk ve yazı tipi dosyaları ayrıca <b>Kurumsal Kimlik</b> formunda isteniyor; dosyaları <b>bilgi@mozaikfilm.com.tr</b> adresine ya da <b>0530 626 43 63</b> WhatsApp hattına iletebilirsiniz.</div>
 
 <section class="blk" style="--c:var(--purple)">
-<div class="bh"><div class="bn">1</div><div><h2>Tespit ettiğimiz yayın paketi ihtiyaçları</h2><p id="adet"></p></div></div>
-<div class="bb"><div id="groups"></div></div>
+<div class="bh"><div class="bn">1</div><div><h2>Yapılacak yayın paketi</h2><p id="adet"></p></div></div>
+<div class="bb"><div id="groups"></div>
+<div class="part"><div class="partt">Ekstra istediğiniz parça var mı?</div><div class="partd">Pakette görmek istediğiniz başka bir parça varsa aşağıya ekleyin; satır ekleyip silebilirsiniz.</div></div>
+<div class="rows" data-t="ek" style="margin-top:12px"></div><button type="button" class="add" data-add="ek">+ Parça ekle</button></div>
 </section>
 
 <div class="note" style="border-left-color:var(--purple);margin-top:26px"><b>Gerekli bilgiler:</b> Aşağıdaki bölümlerdeki bilgiler, yukarıdaki parçaların hazırlanabilmesi için gereklidir. Her parçanın altında hangi bölümdeki bilgiye ihtiyaç duyduğu yazıyor.</div>
@@ -200,14 +204,11 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <label class="f"><span class="lb">Paketin ihtiyaç duyulduğu tarih</span><input type="date" id="tarih"></label>
 </div>
 <label class="f"><span class="lb">Bu konuda irtibat kişisi <span class="hint">(ad, telefon)</span></span><input type="text" id="irtibat"></label>
+<label class="f"><span class="lb">Notlarınız</span><textarea id="notlar"></textarea></label>
 </div>
 </section>
 
-<section class="blk" style="--c:var(--magenta)">
-<div class="bh"><div class="bn">7</div><div><h2>Sizin eklemek istedikleriniz</h2><p>Pakette olmasını istediğiniz başka parçalar veya iletmek istediğiniz notlar.</p></div></div>
-<div class="bb"><div class="rows" data-t="ek"></div><button type="button" class="add" data-add="ek">+ Ekle</button>
-<label class="f"><span class="lb">Notlarınız</span><textarea id="notlar"></textarea></label></div>
-</section>
+
 
 <footer class="ft">Hazırlayan: <b>Mozaik Film</b> · 15 yıldır Şanlıurfa'da · mozaikfilm.com.tr</footer>
 </div>
@@ -246,11 +247,16 @@ var G=[
 {t:'Sosyal medya',c:'--magenta',p:[['Video kapak şablonu','Film ve Reels kapakları','cover','Bölüm 3'],['Altyazı stili','Sessiz izleme için kurumsal altyazı','sub']]}];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
-var gw=document.getElementById('groups'),no=0;
-G.forEach(function(g){gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
- g.p.forEach(function(p){no++;w.appendChild(el('<div class="pc"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div>'+(p[3]?'<div class="rq">Gerekli bilgi: '+esc(p[3])+'</div>':'')+'</div></div></div>'))});
- gw.appendChild(w)});
-document.getElementById('adet').textContent='Kurumsal bir yayın düzeni için belediyenizin ihtiyacı olan '+no+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
+var CORE=["Açılış jeneriği", "Kısa logo imzası", "Köşe logosu", "Kapanış kartı", "Alt bant: isim ve unvan", "Başkan alt bandı", "Konu başlık bandı", "Haber bandı", "Rakam kartı", "Harita ve konum", "Alıntı kartı", "İletişim kartı", "Şantiye ilerleme bandı", "Geçiş (stinger)", "Canlı yayın bandı", "Davet kartı", "Bayram ve kutlama şablonu"];
+var gw=document.getElementById('groups'),no=0,nc=0;
+function part(title,desc,core){gw.appendChild(el('<div class="part"><div class="partt">'+esc(title)+'</div><div class="partd">'+esc(desc)+'</div></div>'));
+ G.forEach(function(g){var ps=g.p.filter(function(p){return (CORE.indexOf(p[0])>=0)==core});if(!ps.length)return;
+  gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
+  ps.forEach(function(p){no++;if(core)nc++;w.appendChild(el('<div class="pc'+(core?'':' ex')+'"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div>'+(p[3]?'<div class="rq">Gerekli bilgi: '+esc(p[3])+'</div>':'')+'</div></div></div>'))});
+  gw.appendChild(w)})}
+part('Belirlenen 17 parça','Yayın paketinin ana parçaları; bunlar yapılacak.',true);
+part('Ek olarak hazırlanacaklar','Belediye sayfasının bir televizyon kanalı gibi eksiksiz çalışması için pakete eklediğimiz parçalar.',false);
+document.getElementById('adet').textContent='Belirlenen '+nc+' parça ve ek olarak hazırlanacak '+(no-nc)+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
 // tablolar
 var TB={
 yonetim:{f:[['ad','Ad soyad'],['un','Bantta yazacak unvan']],d:[{ad:'Mehmet Canpolat',un:'Haliliye Belediye Başkanı'},{ad:'',un:'Belediye Başkan Yardımcısı'},{ad:'',un:'Belediye Başkan Yardımcısı'}]},
@@ -258,7 +264,7 @@ mudurluk:{f:[['ad','Müdürlüğün adı'],['un','Müdürün adı soyadı']],d:[
 muhtar:{f:[['ad','Mahalle'],['un','Muhtarın adı soyadı']],d:[{ad:'Bahçelievler',un:''},{ad:'Dağeteği',un:''},{ad:'Karşıyaka',un:''}]},
 program:{f:[['ad','Seri adı'],['ac','İçeriği'],['gun','Yayın sıklığı']],d:[{ad:'Haliliye Gündem',ac:'Haftanın çalışmalarının özeti',gun:'Haftalık'},{ad:'Başkan Sahada',ac:'Başkan’ın saha ziyaretleri ve projeler',gun:''},{ad:'Üreten Belediye',ac:'Yatırımlar ve üretim tesisleri',gun:''},{ad:'Haliliye’den Hikâyeler',ac:'Vatandaş ve hizmet hikâyeleri',gun:''}]},
 gun:{f:[['ad','Özel gün'],['un','Tarih']],d:[{ad:'Yılbaşı',un:'1 Ocak'},{ad:'Çanakkale Zaferi ve Şehitleri Anma Günü',un:'18 Mart'},{ad:'Şanlıurfa’nın Kurtuluşu',un:'11 Nisan'},{ad:'Ulusal Egemenlik ve Çocuk Bayramı',un:'23 Nisan'},{ad:'Emek ve Dayanışma Günü',un:'1 Mayıs'},{ad:'Anneler Günü',un:'Mayıs, 2. pazar'},{ad:'Atatürk’ü Anma, Gençlik ve Spor Bayramı',un:'19 Mayıs'},{ad:'Babalar Günü',un:'Haziran, 3. pazar'},{ad:'Demokrasi ve Millî Birlik Günü',un:'15 Temmuz'},{ad:'Zafer Bayramı',un:'30 Ağustos'},{ad:'Cumhuriyet Bayramı',un:'29 Ekim'},{ad:'Atatürk’ü Anma Günü',un:'10 Kasım'},{ad:'Öğretmenler Günü',un:'24 Kasım'},{ad:'Dünya Engelliler Günü',un:'3 Aralık'},{ad:'Ramazan Bayramı',un:'Dinî takvime göre'},{ad:'Kurban Bayramı',un:'Dinî takvime göre'},{ad:'Kandiller',un:'Dinî takvime göre'},{ad:'Hicri Yılbaşı ve Aşure',un:'Dinî takvime göre'}]},
-ek:{f:[['ad','Parça / konu'],['un','Açıklama']],d:[]}};
+ek:{f:[['ad','Parça adı'],['un','Nerede ve nasıl kullanılacak?']],d:[]}};
 var data={};
 function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
  Object.keys(TB).forEach(function(k){data[k]=o&&o.data&&o.data[k]?o.data[k]:JSON.parse(JSON.stringify(TB[k].d))});
@@ -287,7 +293,7 @@ function buildText(){var t='HALİLİYE BELEDİYESİ – YAYIN PAKETİ BİLGİ FO
  t+=tbl('gun','ÖZEL GÜN TAKVİMİ',function(r){return '- '+(r.ad||'?')+(r.un?' ('+r.un+')':'')});
  var K=[['Kim kullanacak','kim'],['Kurgu programı','kurgu'],['Düzenlenebilir alt bant','duzen'],['Canlı yayın','canli'],['LED ekran','led'],['Jenerik müzik','muzik'],['Mevcut şablonlar','mevcut'],['İhtiyaç tarihi','tarih'],['İrtibat','irtibat']];
  D='';K.forEach(function(f){if(v(f[1]))D+=f[0]+': '+v(f[1])+'\n'});if(D)t+='\nTEKNİK\n'+D;
- t+=tbl('ek','EKLEMEK İSTEDİKLERİMİZ',function(r){return '- '+(r.ad||'?')+(r.un?': '+r.un:'')});
+ t+=tbl('ek','EKSTRA İSTEDİĞİMİZ PARÇALAR',function(r){return '- '+(r.ad||'?')+(r.un?': '+r.un:'')});
  if(v('notlar'))t+='\nNotlar: '+v('notlar')+'\n';return t}
 function go(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(buildText()),'_blank')}
 function mail(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Haliliye Belediyesi – Yayın Paketi Bilgi Formu')+'&body='+encodeURIComponent(buildText())}
