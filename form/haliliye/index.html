@@ -174,10 +174,15 @@ S.forEach(function(s,i){
  s.y.forEach(function(r){var n=s.id+'_'+r[0];document.getElementsByName('t_'+n).forEach(function(x){x.addEventListener('change',function(){document.getElementById('fx_'+n).className='fix'+(x.value=='Düzeltme var'&&x.checked?' on':'')})})});
 });
 // tek bölüm linki: ?b=asevi
-var P=new URLSearchParams(location.search).get('b');
-if(P&&document.getElementById('s-'+P)){document.body.classList.add('only');
- S.forEach(function(s){if(s.id!=P)document.getElementById('s-'+s.id).classList.add('hide')});
- var s0=S.filter(function(s){return s.id==P})[0];document.getElementById('altbaslik').textContent=s0.t+' için bildiklerimizi teyit etmenizi ve sorularımızı yanıtlamanızı rica ediyoruz.'}
+// bölüm linki: ?b=asevi  ya da birden fazla: ?b=genclik,genel (bu sırayla gösterilir)
+var PL=(new URLSearchParams(location.search).get('b')||'').split(',').filter(function(x){return document.getElementById('s-'+x)});
+var P=PL.length?PL:null;
+if(P){document.body.classList.add('only');
+ S.forEach(function(s){if(P.indexOf(s.id)<0)document.getElementById('s-'+s.id).classList.add('hide')});
+ var on=document.getElementById('s-onay');
+ P.forEach(function(id,i){var c=document.getElementById('s-'+id);box.appendChild(c);c.querySelector('.sn').textContent=i+1});
+ var ad=P.map(function(id){return S.filter(function(s){return s.id==id})[0].t});
+ document.getElementById('altbaslik').textContent=ad.join(' ve ')+' için bildiklerimizi teyit etmenizi ve sorularımızı yanıtlamanızı rica ediyoruz.'}
 document.querySelectorAll('.lk').forEach(function(b){b.addEventListener('click',function(){
  var u=location.origin+location.pathname+'?b='+b.getAttribute('data-b');
  function ok(){b.textContent='Link kopyalandı';setTimeout(function(){b.textContent='Bölüm linki'},1800)}
@@ -201,7 +206,8 @@ if(!document.getElementById('onay_tarih').value)document.getElementById('onay_ta
 function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
 function buildText(){
  var t='HALİLİYE BELEDİYESİ – PROJE BİLGİ VE TEYİT FORMU\n(Mozaik Film)\n';
- S.forEach(function(s,i){if(P&&s.id!=P)return;var b='';
+ var L=P?P.map(function(id){return S.filter(function(s){return s.id==id})[0]}):S;
+ L.forEach(function(s,i){var b='';
   s.y.forEach(function(r){var n=s.id+'_'+r[0],c='';document.getElementsByName('t_'+n).forEach(function(x){if(x.checked)c=x.value});
    if(c)b+='- '+r[1]+' → '+(c=='Doğru'?'DOĞRU':'DÜZELTME: '+(v('tz_'+n)||'(yazılmadı)'))+'\n'});
   s.q.forEach(function(q){var a=v('q_'+s.id+'_'+q[0]);if(a)b+='- '+q[1]+': '+a+'\n'});
