@@ -65,7 +65,7 @@ button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;
 .b1{background:var(--green);color:#fff;flex:1 1 200px}
 .b2{background:#EEEDF3;color:var(--text)}
 .st{font-size:12.5px;color:var(--mute);flex:1 1 100%;margin:0}
-.only .card.hide,.only nav.chips{display:none}
+.only .card.hide,.only nav.chips,.only .lk,.only .nl{display:none}
 .sign{display:none}
 footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 10px}
 @media print{
@@ -86,7 +86,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 10px
 </div></header>
 
 <div class="wrap">
-<div class="note"><b>Nasıl çalışır:</b> Her bölümde önce <b>bildiklerimiz</b> var: doğruysa <b>Doğru</b>, değilse <b>Düzeltme var</b> deyip doğrusunu yazın. Ardından <b>sorularımız</b> geliyor. Yazdıklarınız bu cihaza otomatik kaydedilir; yarım bırakıp sonra devam edebilirsiniz. Bitince alttaki <b>WhatsApp ile gönder</b> düğmesine basın. Her bölümün yanındaki <b>Bölüm linki</b> ile o bölümü ilgili müdürlüğe ayrıca gönderebilirsiniz. Dosyaları (logo, mimari proje, fotoğraf) <b>bilgi@mozaikfilm.com.tr</b> adresine ya da <b>0530 626 43 63</b> WhatsApp hattına iletebilirsiniz.</div>
+<div class="note"><b>Nasıl çalışır:</b> <span class="nb">Önce <b>bildiklerimiz</b> var: doğruysa <b>Doğru</b>, değilse <b>Düzeltme var</b> deyip doğrusunu yazın. Ardından <b>sorularımız</b> geliyor. </span> Yazdıklarınız bu cihaza otomatik kaydedilir; yarım bırakıp sonra devam edebilirsiniz. Bitince alttaki <b>WhatsApp ile gönder</b> düğmesine basın. <span class="nl">Her bölümün yanındaki <b>Bölüm linki</b> ile o bölümü ilgili müdürlüğe ayrıca gönderebilirsiniz. </span>Dosyaları (logo, mimari proje, fotoğraf) <b>bilgi@mozaikfilm.com.tr</b> adresine ya da <b>0530 626 43 63</b> WhatsApp hattına iletebilirsiniz.</div>
 <nav class="chips" id="chips"></nav>
 <div id="sections"></div>
 
@@ -108,7 +108,7 @@ var WA='905306264363', MAIL='bilgi@mozaikfilm.com.tr';
 var DOSYA=['Göndereceğiz','Gönderdik','Bizde yok','Başka birimden istenecek'];
 var EH=['Evet','Hayır','Bilmiyoruz'];
 var S=[
-{id:'genel',t:'Kurumsal kimlik',c:'--purple',d:'Filmde kullanılacak logo, renk ve yazı tipi dosyaları. Dosyaları bilgi@mozaikfilm.com.tr adresine ya da 0530 626 43 63 WhatsApp hattına iletebilirsiniz.',
+{id:'genel',t:'Kurumsal kimlik',f:'Kurumsal Kimlik Talep Formu',c:'--purple',d:'Filmde kullanılacak logo, renk ve yazı tipi dosyaları. Dosyaları bilgi@mozaikfilm.com.tr adresine ya da 0530 626 43 63 WhatsApp hattına iletebilirsiniz.',
  y:[],
  q:[['kk','Kurumsal kimlik kılavuzu (PDF)','s',DOSYA],['logo','Belediye logosu, vektör (AI, SVG ya da EPS): renkli, beyaz, siyah; yatay ve dikey yerleşimler','s',DOSYA],['canpolat','Başkan Mehmet Canpolat yazı / imza logosu, vektör','s',DOSYA],['renk','Kurumsal renk kodları (HEX, RGB veya CMYK)','t'],['font','Kurumsal yazı tipleri (font dosyaları ya da adları)','t']]},
 {id:'konteyner',t:'Konteyner üretim tesisi',c:'--orange',d:'Film: Bir konteynerin doğuşu (60 sn).',
@@ -120,7 +120,7 @@ var S=[
 {id:'gastronomi',t:'Göbeklitepe Gastronomi Merkezi',c:'--yellow',d:'Film: Urfa’nın unutulan lezzetleri (60 sn).',
  y:[['g1','Merkez Karşıyaka Mahallesi’ndeki İbrahim Tatlıses Kültür Merkezi içinde.'],['g2','Menüde 90 çeşit yöresel yemek var.'],['g3','“Urfa Şefini Arıyor” yarışmasının başvuruları 30 Kasım’da kapandı.'],['g4','Gençlere sertifikalı aşçılık eğitimi verecek bir Gastronomi Eğitim Merkezi kurulacak.']],
  q:[['g_10','Filmde öne çıkarılmasını istediğiniz 5 yemek ve kısa hikâyeleri','a'],['g_usta','Kameraya konuşacak usta(lar)ın adı','t'],['g_saat','Çalışma saatleri ve kapasite (kişi)','t'],['g_mutfak','Yemek çekimi için sabah mutfağı kullanabilir miyiz?','s',EH],['g_final','Yarışmanın final tarihi ve yeri','t'],['g_egitim','Gastronomi Eğitim Merkezi’nin durumu ve açılış tarihi','t'],['g_sor','Bu proje için irtibat kişisi (ad, telefon)','t']]},
-{id:'genclik',t:'Bahçelievler Gençlik ve Eğitim Merkezi',c:'--blue',d:'Merkezi anlatan bir tanıtım filmi çekeceğiz. Filmin metnini aşağıdaki bilgilerden hazırlayacağız; metinde yalnızca sizin doğruladığınız bilgiler yer alacak.',
+{id:'genclik',t:'Bahçelievler Gençlik ve Eğitim Merkezi',f:'Bahçelievler Gençlik ve Eğitim Merkezi Bilgi Formu',c:'--blue',d:'Merkezi anlatan bir tanıtım filmi çekeceğiz. Filmin metnini aşağıdaki bilgilerden hazırlayacağız; metinde yalnızca sizin doğruladığınız bilgiler yer alacak.',
  y:[['e1','Merkez Kültür ve Sosyal İşler Müdürlüğü bünyesinde hizmet veriyor.'],['e2','Ücretsiz üniversite hazırlık kursu hafta içi 08.30–20.00, cumartesi 09.00–17.00 arası açık.'],['e3','Halk Eğitim iş birliğiyle İngilizce, Almanca, resim, satranç, bilgisayar ve diksiyon kursları veriliyor.'],['e4','Belediyenin eğitim desteğinden yararlanan 143 öğrenci hedef bölümünü kazandı.'],['e5','Hazırlık öğrencilerine ücretsiz kitap seti veriliyor (bir dönemde 400 öğrenci).'],['e6','Düzenli deneme sınavları yapılıyor; sınıflar sınav sonucuna göre oluşturuluyor.'],['e7','Tercih döneminde merkezde tercih danışmanlığı veriliyor.'],['e8','Sınav öncesi rehberlik ve motivasyon seminerleri düzenleniyor.'],['e9','Dersler şu an merkezin kendi binasında yapılıyor.'],['e10','Gönül Çorbası hafta içi 06.00–08.00 arasında ikram ediliyor; merkezin öğrencileri de faydalanıyor.']],
  q:[['h1','Mekân','h'],['e_ad','Merkezin resmî adı (tabelada yazan)','t'],['e_acilis','Açılış yılı','t'],['e_bina','Bina: kat sayısı, toplam alan, derslik sayısı','t'],['e_bolumler','Binada hangi bölümler var? (derslikler, kütüphane, bilgisayar sınıfı, etüt salonu, kafeterya vb.)','a'],['e_kapasite','Merkez aynı anda kaç kişiye hizmet verebiliyor?','t'],['e_amac','Merkez hangi amaçla kuruldu? Mahalle ve gençler için ne ifade ediyor?','a'],['e_fark','Merkezi diğerlerinden ayıran özellik','a'],
  ['h2','Üniversite hazırlık','h'],['e_duzey','Hangi sınıf düzeyleri kabul ediliyor? (11, 12, mezun)','t'],['e_ogr','Kayıtlı öğrenci ve şube sayısı','t'],['e_egitmen','Öğretmen sayısı','t'],['e_ders','Verilen dersler','t'],['e_deneme','Yılda kaç deneme sınavı yapılıyor?','t'],
@@ -176,7 +176,9 @@ if(!P)S.forEach(function(s){if(s.ayri)document.getElementById('s-'+s.id).style.d
 if(P){document.body.classList.add('only');
  S.forEach(function(s){if(P.indexOf(s.id)<0)document.getElementById('s-'+s.id).classList.add('hide')});
   P.forEach(function(id,i){var c=document.getElementById('s-'+id);box.appendChild(c);c.querySelector('.sn').textContent=i+1});
+ var L0=P.map(function(id){return S.filter(function(s){return s.id==id})[0]});
  var ad=P.map(function(id){return S.filter(function(s){return s.id==id})[0].t});
+ if(!L0.some(function(x){return x.y.length})){var nb=document.querySelector('.nb');if(nb)nb.style.display='none'}
  if(P.length==1){var f1=S.filter(function(s){return s.id==P[0]})[0];if(f1.f){document.querySelector('h1').textContent=f1.f;document.title=f1.f+' · Haliliye Belediyesi · Mozaik Film'}}
  document.getElementById('altbaslik').textContent=ad.join(' ve ')+' için bildiklerimizi teyit etmenizi ve sorularımızı yanıtlamanızı rica ediyoruz.'}
 document.querySelectorAll('.lk').forEach(function(b){b.addEventListener('click',function(){
