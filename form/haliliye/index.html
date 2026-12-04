@@ -90,22 +90,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 10px
 <nav class="chips" id="chips"></nav>
 <div id="sections"></div>
 
-<section class="card" id="s-onay" style="--c:var(--ink)">
-<div class="ch"><div class="sn">✓</div><h2>Formu dolduran</h2></div>
-<div class="cb">
-<div class="grid2">
-<label class="f"><span class="lb">Ad soyad</span><input type="text" id="onay_ad"></label>
-<label class="f"><span class="lb">Müdürlük / görevi</span><input type="text" id="onay_gorev"></label>
-</div>
-<div class="grid2">
-<label class="f"><span class="lb">Telefon</span><input type="text" id="onay_tel"></label>
-<label class="f"><span class="lb">Tarih</span><input type="date" id="onay_tarih"></label>
-</div>
-<div class="chk" style="margin-top:12px"><input type="checkbox" id="onay_chk"><label for="onay_chk"><b>Bu formdaki bilgilerin doğru olduğunu onaylıyorum</b> ve Haliliye Belediyesi tanıtım filmlerinde kullanılmasına izin veriyorum.</label></div>
-<label class="f"><span class="lb">Eklemek istedikleriniz</span><textarea id="notlar"></textarea></label>
-<div class="sign">İmza / Kaşe: ______________________________</div>
-</div>
-</section>
+
 
 <footer class="ft">Hazırlayan: <b>Mozaik Film</b> · 15 yıldır Şanlıurfa'da · mozaikfilm.com.tr</footer>
 </div>
@@ -189,8 +174,7 @@ var PL=(new URLSearchParams(location.search).get('b')||'').split(',').map(functi
 var P=PL.length?PL:null;
 if(P){document.body.classList.add('only');
  S.forEach(function(s){if(P.indexOf(s.id)<0)document.getElementById('s-'+s.id).classList.add('hide')});
- var on=document.getElementById('s-onay');
- P.forEach(function(id,i){var c=document.getElementById('s-'+id);box.appendChild(c);c.querySelector('.sn').textContent=i+1});
+  P.forEach(function(id,i){var c=document.getElementById('s-'+id);box.appendChild(c);c.querySelector('.sn').textContent=i+1});
  var ad=P.map(function(id){return S.filter(function(s){return s.id==id})[0].t});
  if(P.length==1){var f1=S.filter(function(s){return s.id==P[0]})[0];if(f1.f){document.querySelector('h1').textContent=f1.f;document.title=f1.f+' · Haliliye Belediyesi · Mozaik Film'}}
  document.getElementById('altbaslik').textContent=ad.join(' ve ')+' için bildiklerimizi teyit etmenizi ve sorularımızı yanıtlamanızı rica ediyoruz.'}
@@ -212,7 +196,6 @@ function load(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x)
   else if(e.id&&e.id in o)e.value=o[e.id]})}
 load();
 all().forEach(function(e){e.addEventListener('input',save);e.addEventListener('change',save)});
-if(!document.getElementById('onay_tarih').value)document.getElementById('onay_tarih').value=new Date().toISOString().slice(0,10);
 
 function v(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():''}
 function buildText(){
@@ -225,11 +208,8 @@ function buildText(){
    if(c)b+='- [FİLM] '+r[1]+' → '+(c=='Onaylıyoruz'?'ONAYLANDI':'DEĞİŞİKLİK: '+(v('tz_'+n)||'(yazılmadı)'))+'\n'});
   s.q.forEach(function(q){if(q[2]=='h')return;if(q[2]=='c'){var c=[];q[3].forEach(function(o,j){if(document.getElementById('q_'+s.id+'_'+q[0]+'_'+j).checked)c.push(o)});if(c.length)b+='- '+q[1]+': '+c.join(', ')+'\n';return}var a=v('q_'+s.id+'_'+q[0]);if(a)b+='- '+q[1]+': '+a+'\n'});
   if(b)t+='\n'+(i+1)+') '+s.t.toLocaleUpperCase('tr-TR')+'\n'+b});
- t+='\nFORMU DOLDURAN\n';[['Ad soyad','onay_ad'],['Müdürlük / görev','onay_gorev'],['Telefon','onay_tel'],['Tarih','onay_tarih']].forEach(function(p){if(v(p[1]))t+=p[0]+': '+v(p[1])+'\n'});
- t+='Onay: '+(document.getElementById('onay_chk').checked?'ONAYLANDI':'onay kutusu işaretlenmedi')+'\n';
- if(v('notlar'))t+='Notlar: '+v('notlar')+'\n';
  return t}
-function chk(){if(!document.getElementById('onay_chk').checked)return confirm('Onay kutusu işaretlenmemiş. Yine de göndermek istiyor musunuz?');return true}
+function chk(){return true}
 function go(){if(!chk())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(buildText()),'_blank')}
 function mail(){if(!chk())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Haliliye Belediyesi – Proje Bilgi ve Teyit Formu')+'&body='+encodeURIComponent(buildText())}
 function kop(){var t=buildText();
