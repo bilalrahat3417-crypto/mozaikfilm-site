@@ -121,6 +121,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 .rq{font-size:12px;font-weight:700;color:var(--purple);margin-top:4px}
 .part{margin:26px 0 4px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff}.part:first-child{margin-top:14px}.partt{font-weight:800;font-size:18px;font-stretch:115%}.partd{font-size:13.5px;color:#C9C7D6}
 .pc.ex{background:#fff}
+.tp{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}.tp.hz{background:#E5F3EA;color:#22693C}.tp.bs{background:#FDEEE3;color:#9A4209}
 .pno{font-size:11.5px;font-weight:800;color:var(--mute);letter-spacing:.06em}
 .pc input.pr{font-size:14px;padding:8px 10px;font-weight:600}
 .tick{left:0;right:0;bottom:6px;height:8px;background:#fff}.tickl{left:0;width:22px;bottom:6px;height:8px;background:var(--purple)}
@@ -144,7 +145,9 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 
 <section class="blk" style="--c:var(--purple)">
 <div class="bh"><div class="bn">1</div><div><h2>Yapılacak yayın paketi</h2><p id="adet"></p></div></div>
-<div class="bb"><div id="groups"></div>
+<div class="bb">
+<div class="note" style="margin:16px 0 4px;border-left-color:var(--green)"><b>Teslim şekli:</b> Yazısı belli olan parçalar <b>hazır teslim</b> edilir (3D yazı dahil, şeffaf zeminli). Yazısı her seferinde değişen parçalar <b>boş bant</b> olarak teslim edilir: 3D giriş, uzatılabilir bekleme ve 3D çıkış; yazıyı ekibiniz Premiere Pro veya After Effects’te ekler. Dosyalar bu programlarda doğrudan kullanılabilecek şeffaf zeminli formatta (ProRes 4444) verilir; her boş bantla birlikte yazının yerini, yazı tipini ve boyutunu gösteren kullanım kılavuzu ve hazır yazı ayarları bulunur.</div>
+<div id="groups"></div>
 <div class="part"><div class="partt">Ekstra istediğiniz parça var mı?</div><div class="partd">Pakette görmek istediğiniz başka bir parça varsa aşağıya ekleyin; satır ekleyip silebilirsiniz.</div></div>
 <div class="rows" data-t="ek" style="margin-top:12px"></div><button type="button" class="add" data-add="ek">+ Parça ekle</button></div>
 </section>
@@ -193,7 +196,7 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <div class="bh"><div class="bn">6</div><div><h2>Teknik bilgiler</h2><p>Dosyaların sizin ekibiniz tarafından da sorunsuz kullanılabilmesi için.</p></div></div>
 <div class="bb"><div class="grid2">
 <label class="f"><span class="lb">Grafikleri kim kullanacak?</span><select id="kim"><option value="">Seçiniz</option><option>Yalnızca Mozaik Film</option><option>Belediyenin ekibi de kullanacak</option></select></label>
-<label class="f"><span class="lb">Ekibinizin kullandığı kurgu programı</span><input type="text" id="kurgu"></label>
+<label class="f"><span class="lb">Ekibinizin kullandığı kurgu programı</span><input type="text" id="kurgu" value="Premiere Pro, After Effects"></label>
 <label class="f"><span class="lb">Alt bantları ekibiniz kendisi düzenleyebilsin mi?</span><select id="duzen"><option value="">Seçiniz</option><option>Evet, düzenlenebilir şablon olsun</option><option>Hayır, hazır teslim edilsin</option></select></label>
 <label class="f"><span class="lb">Canlı yayın platformu ve yayın yazılımı</span><input type="text" id="canli"></label>
 <label class="f"><span class="lb">LED / salon ekranı ölçüleri <span class="hint">(piksel)</span></span><input type="text" id="led"></label>
@@ -245,12 +248,14 @@ var G=[
 {t:'Sosyal medya',c:'--magenta',p:[['Video kapak şablonu','Film ve Reels kapakları','cover','Bölüm 3'],['Altyazı stili','Sessiz izleme için kurumsal altyazı','sub']]}];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+var HZ=["Açılış jeneriği", "Kısa logo imzası", "Köşe logosu", "Kapanış kartı", "Ses logosu ve jenerik müzik", "Haftalık bülten jeneriği", "Başkan programı jeneriği", "Proje serisi jeneriği", "Hikâye serisi jeneriği", "Başkan alt bandı", "Görüntü etiketi", "İletişim kartı", "Geçiş (stinger)", "Bölüm kartı", "Ara jeneriği", "Hareketli arka plan", "Yayın başlıyor ekranı", "Ara ve yayın sonu ekranı", "Önce / sonra ekranı", "Bayram ve kutlama şablonu"],HB=["Alt bant: isim ve unvan"];
+function tip(n){return HB.indexOf(n)>=0?'<span class="tp hz">Hazır</span><span class="tp bs">+ boş bant</span>':HZ.indexOf(n)>=0?'<span class="tp hz">Hazır teslim</span>':'<span class="tp bs">Boş bant</span>'}
 var CORE=["Açılış jeneriği", "Kısa logo imzası", "Köşe logosu", "Kapanış kartı", "Alt bant: isim ve unvan", "Başkan alt bandı", "Konu başlık bandı", "Haber bandı", "Rakam kartı", "Harita ve konum", "Alıntı kartı", "İletişim kartı", "Şantiye ilerleme bandı", "Geçiş (stinger)", "Canlı yayın bandı", "Davet kartı", "Bayram ve kutlama şablonu"];
 var gw=document.getElementById('groups'),no=0,nc=0;
 function part(title,desc,core){gw.appendChild(el('<div class="part"><div class="partt">'+esc(title)+'</div><div class="partd">'+esc(desc)+'</div></div>'));
  G.forEach(function(g){var ps=g.p.filter(function(p){return (CORE.indexOf(p[0])>=0)==core});if(!ps.length)return;
   gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
-  ps.forEach(function(p){no++;if(core)nc++;w.appendChild(el('<div class="pc'+(core?'':' ex')+'"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div>'+(p[3]?'<div class="rq">Gerekli bilgi: '+esc(p[3])+'</div>':'')+'</div></div></div>'))});
+  ps.forEach(function(p){no++;if(core)nc++;w.appendChild(el('<div class="pc'+(core?'':' ex')+'"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+' '+tip(p[0])+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div>'+(p[3]?'<div class="rq">Gerekli bilgi: '+esc(p[3])+'</div>':'')+'</div></div></div>'))});
   gw.appendChild(w)})}
 part('Belirlenen 17 parça','Yayın paketinin ana parçaları; bunlar yapılacak.',true);
 part('Ek olarak hazırlanacaklar','Belediye sayfasının bir televizyon kanalı gibi eksiksiz çalışması için pakete eklediğimiz parçalar.',false);
