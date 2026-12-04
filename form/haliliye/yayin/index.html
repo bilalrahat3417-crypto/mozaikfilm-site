@@ -132,15 +132,15 @@ footer.ft{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px
 <div class="brandrow"><img src="/assets/img/logo_beyaz.png" alt="Mozaik Film"><div class="tag">Haliliye Belediyesi · Yayın paketi</div></div>
 <div class="stripe"><i style="background:var(--purple)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--orange)"></i><i style="background:var(--pink)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i></div>
 <h1>Yayın Paketi Bilgi Formu</h1>
-<p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele alıyoruz. Aşağıda hazırlayacağımız yayın paketinin tüm parçaları yer alıyor; bu parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
-<div class="steps"><span><b>1</b>Paketi inceleyin</span><span><b>2</b>Bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
+<p>Haliliye Belediyesi’nin sosyal medya ve yayınlarını bir televizyon kanalı düzeninde ele aldık ve kurumsal bir yayın düzeni için ihtiyaç duyulan grafik parçalarını tespit ettik. Bu ihtiyaçları Mozaik Film olarak hazırlayacağız; parçaların içine girecek bilgileri sizden rica ediyoruz.</p>
+<div class="steps"><span><b>1</b>İhtiyaçları inceleyin</span><span><b>2</b>Bilgileri doldurun</span><span><b>3</b>Eklemek istediklerinizi yazın</span><span><b>4</b>Gönderin</span></div>
 </div></header>
 
 <div class="wrap">
 <div class="note"><b>Nasıl çalışır:</b> Gri kutulu alanlar doldurulacak bilgiler; önceden yazılmış olanlar bizim önerimizdir, dilediğiniz gibi değiştirebilirsiniz. Satır ekleyip silebilirsiniz. Yazdıklarınız bu cihaza otomatik kaydedilir, sonra devam edebilirsiniz. Bitince <b>WhatsApp ile gönder</b>'e basın. Logo, renk ve yazı tipi dosyaları ayrıca <b>Kurumsal Kimlik</b> formunda isteniyor; dosyaları <b>bilgi@mozaikfilm.com.tr</b> adresine ya da <b>0530 626 43 63</b> WhatsApp hattına iletebilirsiniz.</div>
 
 <section class="blk" style="--c:var(--purple)">
-<div class="bh"><div class="bn">1</div><div><h2>Hazırlayacağımız yayın paketi</h2><p id="adet"></p></div></div>
+<div class="bh"><div class="bn">1</div><div><h2>Tespit ettiğimiz yayın paketi ihtiyaçları</h2><p id="adet"></p></div></div>
 <div class="bb"><div id="groups"></div></div>
 </section>
 
@@ -248,7 +248,7 @@ var gw=document.getElementById('groups'),no=0;
 G.forEach(function(g){gw.appendChild(el('<h3 class="g" style="--gc:var('+g.c+')">'+esc(g.t)+'</h3>'));var w=el('<div class="pieces"></div>');
  g.p.forEach(function(p){no++;w.appendChild(el('<div class="pc"><div class="pt"><div class="th">'+T[p[2]]+'</div><div><div class="pno">'+(no<10?'0':'')+no+'</div><div class="pn">'+esc(p[0])+'</div><div class="pd">'+esc(p[1])+'</div></div></div></div>'))});
  gw.appendChild(w)});
-document.getElementById('adet').textContent='Belediye yayınlarının tamamında kullanılacak '+no+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
+document.getElementById('adet').textContent='Kurumsal bir yayın düzeni için belediyenizin ihtiyacı olan '+no+' parça. Hepsi kurumsal kimliğe uygun, hareketli ve şeffaf zeminli hazırlanacak; yatay ve gerektiğinde dikey kullanıma uygun teslim edilecek.';
 // tablolar
 var TB={
 yonetim:{f:[['ad','Ad soyad'],['un','Bantta yazacak unvan']],d:[{ad:'Mehmet Canpolat',un:'Haliliye Belediye Başkanı'},{ad:'',un:'Belediye Başkan Yardımcısı'},{ad:'',un:'Belediye Başkan Yardımcısı'}]},
