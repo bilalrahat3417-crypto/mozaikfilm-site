@@ -62,7 +62,7 @@ UI_TR = dict(
     what_h='Neler yapıyoruz',
     what_p='Bir creative content agency olarak işi planlamaktan yayınlamaya kadar tek elden yürütüyoruz. Ayrı ayrı ajans, kameraman ve reklamcı aramanıza gerek kalmaz.',
     sel_h='Seçilmiş işler',
-    sel_p="Fabrikadan restorana, belediyeden National Geographic'e: 15 yılı aşkın sürede çektiğimiz filmlerden birkaçı.",
+    sel_p="Fabrikadan restorana, belediyeden okula: 15 yılı aşkın sürede çektiğimiz filmlerden birkaçı.",
     all_work='Tüm işleri görün ({n} film)',
     cgi_h='Ürününüz üretilmeden filmi hazır olsun.',
     cgi_p='3D modelleme ve CGI ile ürününüzü stüdyo ışığında, istediğiniz açıdan ve istediğiniz hareketle gösteriyoruz. Çekim günü, numune ve stüdyo kirası gerekmez.',
@@ -95,7 +95,7 @@ UI_TR = dict(
     story_p="500'ü aşkın firma, yüzlerce film ve binlerce sosyal medya içeriği. Kamerayı da, kurguyu da, reklam panelini de aynı ekip yönetiyor.",
     tl=[('2007', "Bilal Rahat, babasının prodüksiyon ajansı Objectif Ajans'ta prodüksiyon asistanı olarak sete çıkıyor."),
         ('2009', "Mozaik Film Şanlıurfa'da kuruluyor. Instagram yoktu; televizyon reklamları, gazete ilanları ve tanıtım filmleri vardı."),
-        ('2018', "National Geographic ve New York Times için Şanlıurfa'da belgesel prodüksiyon; Uluyıl İnşaat'ın Türkiye genelindeki projeleri için havadan süreç filmleri."),
+        ('2018', "Uluyıl İnşaat'ın Türkiye genelindeki projeleri için havadan süreç filmleri."),
         ("2020'ler", 'Sosyal medya içerik üretimi, Meta ve Google reklam yönetimi ve 3D ürün filmleri hizmetlerimize ekleniyor.'),
         ('Bugün', "Şanlıurfa ve İstanbul ofislerinde 10'u aşkın kişilik ekip; Türkiye'nin yanı sıra Suudi Arabistan, Almanya, Avusturya ve Dubai'deki firmalar için üretim.")],
     trio_h='Aynı çatı altında üç firma', trio_p='İşin türüne göre doğru ekip devreye girer; siz tek bir muhatapla çalışırsınız.',
@@ -379,7 +379,7 @@ def loop_figs(n=None):
 
 # ------------------------------------------------------------------ pages
 def home():
-    feat = ['y8e8dVpC8Y8', 'HUCT3fpMwro', 'CaEpDxcQTCc', 'JT1DtpHhIiQ', 'SLy5pIf6GoM', '1r3RrJj6mlE']
+    feat = ['y8e8dVpC8Y8', 'CaEpDxcQTCc', 'JT1DtpHhIiQ', 'SLy5pIf6GoM', '1r3RrJj6mlE']
     works = ''.join(work_card(VID[i]) for i in feat)
     clients = []
     for v in R.VIDEOS:
