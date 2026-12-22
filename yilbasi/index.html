@@ -55,10 +55,19 @@ li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11p
 .video{padding:50px 0}
 .video h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 16px}
 .video video{width:100%;max-width:420px;display:block;border-radius:18px;background:#000}
-.pk2{padding:10px 0 40px}
-.pk2 .card{border:2px solid var(--yel);border-radius:20px;padding:26px;background:rgba(255,255,255,.05);max-width:720px}
-.pk2 .tag{display:inline-block;background:var(--yel);color:var(--pur);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
-.pk2 h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 10px;line-height:1.1}
+.paks{padding:10px 0 50px}
+.paks h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px;font-weight:800}
+.paks .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pk{border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:24px;background:rgba(255,255,255,.05);display:flex;flex-direction:column}
+.pk.main{border-color:var(--yel)}
+.pk .tag{align-self:flex-start;background:var(--pink);color:#fff;font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.pk.main .tag{background:var(--yel);color:var(--pur)}
+.pk h3{font-size:26px;margin:0 0 4px;line-height:1.1}
+.pk .amt{font-size:30px;font-weight:800;color:var(--yel);margin:6px 0 0}
+.pk .tot{font-size:14px;opacity:.85;margin:0 0 14px}
+.pk .gf{background:rgba(242,230,64,.12);border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.pk .gf b{color:var(--yel)}
+.pk .btn{margin-top:auto;width:100%}
 .refs{padding:50px 0}
 .refs h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 8px;font-weight:800}
 .refs h2 b{color:var(--yel)}
@@ -91,6 +100,38 @@ footer a{text-decoration:underline}
 </div>
 <img src="kampanya.jpg" alt="Yılbaşına özel kampanya: aylık 25.000 TL, 3 aylık paket" width="1080" height="1350">
 </section>
+<section class="paks" id="paketler"><div class="w">
+<h2>Paketini seç</h2>
+<div class="grid">
+<div class="pk main">
+<span class="tag">En kapsamlı</span>
+<h3>Tam paket</h3>
+<p class="amt">Aylık 25.000 TL</p>
+<p class="tot">3 ay peşin: 75.000 TL</p>
+<ul>
+<li>Her ay 5 profesyonel video</li>
+<li>Her ay 10 özel tasarım grafik</li>
+<li>Baştan sona sosyal medya yönetimi</li>
+</ul>
+<p class="gf"><b>Hediye:</b> 1 yıllık web sitesi tasarımı + alan adı ve 3 ay Google + Meta reklam yönetimi</p>
+<a class="btn" href="https://wa.me/905306264363?text=Merhaba%2C%20YILBA%C5%9EI%20kampanyas%C4%B1ndaki%20Tam%20paketi%20se%C3%A7mek%20istiyorum." target="_blank" rel="noopener">Bu paketi seç</a>
+</div>
+<div class="pk">
+<span class="tag">Küçük başlamak isteyenlere</span>
+<h3>Başlangıç paketi</h3>
+<p class="amt">Aylık 15.000 TL</p>
+<p class="tot">3 ay peşin: 45.000 TL</p>
+<ul>
+<li>Her ay 2 video</li>
+<li>Her ay 10 görsel</li>
+<li>Çekim yok: tamamen infografik ve hareketli grafik çalışmalar</li>
+</ul>
+<p class="gf"><b>Hediye:</b> 1 yıllık web sitesi tasarımı + alan adı</p>
+<a class="btn" href="https://wa.me/905306264363?text=Merhaba%2C%20YILBA%C5%9EI%20kampanyas%C4%B1ndaki%20Ba%C5%9Flang%C4%B1%C3%A7%20paketini%20se%C3%A7mek%20istiyorum." target="_blank" rel="noopener">Bu paketi seç</a>
+</div>
+</div>
+<p class="small" style="margin-top:14px">Kampanya 31 Aralık'a kadar geçerli. Seçtiğin paket WhatsApp'ta yazılı olarak açılır, ödeme burada alınmaz.</p>
+</div></section>
 <section class="gift">
 <div class="w">
 <img src="hediye.jpg" alt="3 ayı peşin ödeyene hediye" width="1080" height="1350" loading="lazy">
@@ -100,21 +141,10 @@ footer a{text-decoration:underline}
 <li>1 yıllık web sitesi tasarımı + alan adı</li>
 <li>3 ay Google + Meta reklam yönetimi</li>
 </ul>
-<div class="cta"><a class="btn" href="https://wa.me/905306264363?text=YILBA%C5%9EI" target="_blank" rel="noopener">Hemen bilgi al</a></div>
+<div class="cta"><a class="btn" href="#paketler">Paketleri gör</a></div>
 </div>
 </div>
 </section>
-<section class="pk2"><div class="w"><div class="card">
-<span class="tag">Daha küçük başlamak isteyenlere</span>
-<h2>Başlangıç paketi</h2>
-<ul>
-<li>Her ay 2 video ve 10 görsel</li>
-<li>Çekim yok: tamamen infografik ve hareketli grafik çalışmalar</li>
-</ul>
-<div class="price">Aylık 15.000 TL · 3 ay peşin 45.000 TL</div>
-<p style="margin:0 0 18px"><b style="color:var(--yel)">Hediye:</b> 1 yıllık web sitesi tasarımı + alan adı</p>
-<div class="cta"><a class="btn" href="https://wa.me/905306264363?text=YILBA%C5%9EI%20BA%C5%9ELANGI%C3%87" target="_blank" rel="noopener">Bu paketi sor</a></div>
-</div></div></section>
 <section class="refs"><div class="w">
 <h2>2009'dan beri <b>500'ü aşkın firma</b> bize güvendi</h2>
 <p>Enerji, sanayi, gıda, inşaat, eğitim, kamu ve restoran sektörlerinden birlikte çalıştığımız markalardan bazıları:</p>
