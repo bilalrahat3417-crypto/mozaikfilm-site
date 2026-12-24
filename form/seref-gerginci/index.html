@@ -193,7 +193,9 @@ const HAKKINDA=[
  ['temsil','Bugün firmayı kim temsil ediyor?','s',['Ben','Ortaklarımla birlikte','Başka bir yetkili']],
  ['konut','Bugüne kadar kaç konut teslim ettiniz?','s',['1–50','51–100','101–250','250’den fazla','Henüz saymadık']],
  ['yetki','Müteahhitlik yetki belgeniz','s',['Var','Yenileniyor','Yok']],
- ['yenialan','serefgerginci.com internet adresi şu an boş görünüyor. Firmanız adına alınmasını ister misiniz?','s',['Evet, alınsın','Önce görüşelim','Başka bir adres düşünüyoruz','Gerek yok']],
+ ['yenialan','Web siteniz için hangi adresi alalım?','s',['serefgerginci.com','gerginciyapi.com','magyapiurfa.com','magyapigrup.com','Başka bir adres','Önerinizi bekliyoruz'],'(şu an boş görünen adresler)'],
+ ['baskaalan','Düşündüğünüz adres','t'],
+ ['ekalan','İkinci bir adres de ister misiniz?','s',['serefgerginci.com','gerginciyapi.com','magyapiurfa.com','magyapigrup.com','Şimdilik gerek yok'],'(ek adres 20.000 TL)'],
  ['alanadi','gerginci.com adresi sizin mi?','s',['Evet, yönetimi bizde','Evet ama erişemiyoruz','Bizim değil','Bilmiyoruz']],
  ['hesap','Instagram, Facebook ve Google hesaplarınızı kim yönetiyor?','s',['Biz','Bir ajans veya tanıdığımız','Erişimimiz yok','Bilmiyoruz']],
  ['oza','OZA İç Mimarlık’ın hazırladığı render ve videoları tanıtımda kullanabilir miyiz?','s',['Evet, izin var','İzin alacağız','Hayır','Bilmiyoruz']],
@@ -281,7 +283,7 @@ if(!D.p.length)D.p=[yeni()];
 function alan(a,g,o){
  const [k,b,t,x,z]=a,id=g+'-'+k,v=o[k]||'',at=`id="${id}" data-g="${g}" data-k="${k}"`;
  if(t=='h')return `<h3>${b}</h3>`+(x?`<p class="sd" style="margin-top:2px">${x}</p>`:'');
- if(t=='s'||t=='n')return `<div class="sc k-${k}" role="${t=='s'?'radiogroup':'group'}" aria-labelledby="${id}-l"><span class="lb" id="${id}-l">${b}${t=='n'?' <span class="hint">(birden fazla seçebilirsiniz)</span>':''}</span><div class="pills">`+x.map((w,j)=>`<label class="pill"><input type="${t=='s'?'radio':'checkbox'}" id="${id}-${j}" name="${id}" value="${w}" data-g="${g}" data-k="${k}"${t=='n'?' data-n="1"':''}${(t=='n'?[].concat(v||[]).includes(w):v==w)?' checked':''}><span>${w}</span></label>`).join('')+'</div></div>';
+ if(t=='s'||t=='n')return `<div class="sc k-${k}" role="${t=='s'?'radiogroup':'group'}" aria-labelledby="${id}-l"><span class="lb" id="${id}-l">${b}${t=='n'||a[4]?` <span class="hint">${a[4]||'(birden fazla seçebilirsiniz)'}</span>`:''}</span><div class="pills">`+x.map((w,j)=>`<label class="pill"><input type="${t=='s'?'radio':'checkbox'}" id="${id}-${j}" name="${id}" value="${w}" data-g="${g}" data-k="${k}"${t=='n'?' data-n="1"':''}${(t=='n'?[].concat(v||[]).includes(w):v==w)?' checked':''}><span>${w}</span></label>`).join('')+'</div></div>';
  if(t=='d')return `<details class="ek"><summary>${b} <span class="hint">(isterseniz)</span><span class="ok"></span></summary>${blok(x,g,o)}</details>`;
  if(t=='u')return `<div class="uz" data-yg="${g}" data-yk="${k}"><b id="${id}-l">${b}</b><span>${x}</span><button type="button" class="yb" data-yg="${g}" data-yk="${k}" aria-describedby="${id}-l">Dosyaları seç</button><small>veya dosyaları buraya sürükleyin</small></div><ul class="dl" id="${id}-d"></ul>`;
  if(t=='m')return `<div class="mt k-${k}"><div class="q" id="${id}-l">${b}${x?`<small>${x}</small>`:''}</div><div class="pills"><button type="button" class="yb" data-yg="${g}" data-yk="${k}" aria-describedby="${id}-l">Dosya yükle</button>`+Object.keys(ETIKET).map(w=>`<label class="pill"><input type="radio" id="${id}-${w}" name="${id}" value="${w}" data-g="${g}" data-k="${k}"${v==w?' checked':''}><span>${ETIKET[w]}</span></label>`).join('')+`</div><ul class="dl" id="${id}-d"></ul></div>`;
@@ -295,7 +297,8 @@ function blok(L,g,o){let h='',ac=false;L.forEach(a=>{const kisa=a[2]=='t';if(kis
 const M=PROJE.filter(a=>a[2]=='m'),duz=L=>L.flatMap(a=>a[2]=='d'?a[3]:[a]),evr=L=>L.filter(a=>a[2]=='m'||a[2]=='u');
 function ozet(p){const n=evr(PROJE).reduce((t,a)=>t+yk(p,a[0]).length,0);return (p.durum?p.durum+' · ':'')+(n?n+' dosya yüklendi':'Dosyalarınızı bekliyoruz')}
 const magAyri=()=>D.k.mag=='Ayrı bir şirketimiz';
-function basliklar(){document.querySelector('.k-magunvan').classList.toggle('gizli',!magAyri());D.p.forEach((p,i)=>{const e=$(p.id);if(!e)return;e.style.setProperty('--c',`var(--${RENK[i%RENK.length]})`);e.querySelector('.no').textContent=i+1;e.querySelector('.pt b').textContent=p.ad||'Yeni proje';e.querySelector('.pt small').textContent=ozet(p);BITMISTE_YOK.forEach(k=>e.querySelector('.k-'+k).classList.toggle('gizli',!gor(p,k)));const d=e.querySelector('.dn'),n=NOT[p.durum||''];if(d.textContent!=n)d.textContent=n})}
+const baskaAlan=()=>D.k.yenialan=='Başka bir adres';
+function basliklar(){document.querySelector('.k-magunvan').classList.toggle('gizli',!magAyri());document.querySelector('.k-baskaalan').classList.toggle('gizli',!baskaAlan());D.p.forEach((p,i)=>{const e=$(p.id);if(!e)return;e.style.setProperty('--c',`var(--${RENK[i%RENK.length]})`);e.querySelector('.no').textContent=i+1;e.querySelector('.pt b').textContent=p.ad||'Yeni proje';e.querySelector('.pt small').textContent=ozet(p);BITMISTE_YOK.forEach(k=>e.querySelector('.k-'+k).classList.toggle('gizli',!gor(p,k)));const d=e.querySelector('.dn'),n=NOT[p.durum||''];if(d.textContent!=n)d.textContent=n})}
 function kart(p,open){const d=document.createElement('details');d.className='proje';d.id=p.id;d.open=open;
  d.innerHTML=`<summary><span class="no"></span><span class="pt"><b></b><small></small></span><span class="ok"></span></summary><div class="cb">${p.teyit?'<p class="ty">Projenin adını doğru yazdığımızdan emin olamadık. Yanlışsa düzeltirseniz seviniriz.</p>':''}${blok(PROJE,p.id,p).replace('<div class="uz','<p class="dn" role="status"></p><div class="uz')}<button type="button" class="sil" data-sil="${p.id}">Bu projeyi sil</button></div>`;return d}
 $('firmaB').innerHTML=blok(FIRMA,'f',D.f);$('kimlikB').innerHTML=blok(KIMLIK,'k',D.k);$('hakkindaB').innerHTML=blok(HAKKINDA,'k',D.k);$('soruB').innerHTML=blok(SORU,'s',D.s);$('sonB').innerHTML=blok(SON,'s',D.s);
@@ -323,7 +326,7 @@ function evrak(G,o){let t='';const y=G.filter(a=>yk(o,a[0]).length);G=G.filter(a
  return t}
 function metin(){let t='ŞEREF GERGİNCİ – İÇERİK TALEP FORMU\n(Mozaik Film)\n';
  const yaz=(L,o)=>duz(L).filter(a=>'tasn'.includes(a[2])&&a[0]!='ad'&&String(o[a[0]]||'').trim()).map(a=>`- ${a[1]}: ${[].concat(o[a[0]]).join(', ').trim()}\n`).join('');
- t+='\nFİRMA VE İRTİBAT\n'+yaz(FIRMA,D.f)+evrak(evr(FIRMA),D.f)+'\nKURUMSAL KİMLİK\n'+yaz(KIMLIK,D.k)+evrak(evr(KIMLIK),D.k)+'\nFİRMA HAKKINDA\n'+yaz(HAKKINDA.filter(a=>a[0]!='magunvan'||magAyri()),D.k);
+ t+='\nFİRMA VE İRTİBAT\n'+yaz(FIRMA,D.f)+evrak(evr(FIRMA),D.f)+'\nKURUMSAL KİMLİK\n'+yaz(KIMLIK,D.k)+evrak(evr(KIMLIK),D.k)+'\nFİRMA HAKKINDA\n'+yaz(HAKKINDA.filter(a=>(a[0]!='magunvan'||magAyri())&&(a[0]!='baskaalan'||baskaAlan())),D.k);
  D.p.forEach((p,i)=>{t+=`\n${i+1}) ${(p.ad||'Adsız proje').trim()}\n`+yaz(duz(PROJE).filter(a=>gor(p,a[0])),p);
   t+=evrak(evr(PROJE).filter(a=>gor(p,a[0])),p)});
  return t+(SORU.some(a=>D.s[a[0]])?'\nDİĞER PROJELER\n'+yaz(SORU,D.s):'')+'\nGÖNDERİM\n'+yaz(SON,D.s)+'- Kullanım izni: '+(D.s.izin?'VERİLDİ':'İŞARETLENMEDİ')+'\n'}
