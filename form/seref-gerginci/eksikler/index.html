@@ -157,7 +157,7 @@ const HAZIR=[
  {h:'zuhre',ad:'Zühre Apartmanı',durum:'Tamamlandı'},
  {h:'meva',ad:'Meva Park'},
  {h:'adil',ad:'Adil Apartmanı'},
- {h:'ozeyrem',ad:'Özeyrem Apartmanı'},
+ {h:'ozeyrem',ad:'Özeyranlı Apartmanı'},
  {h:'asiyan',ad:'Aşiyan Konakları'},
  {h:'prestij',ad:'Prestige Point',durum:'İnşaatı sürüyor'}];
 const GELDI=['zuhre','meva','adil','asiyan'];
@@ -174,7 +174,7 @@ const HAKKINDA=[
  ['hangi','Tanıtımda hangi adı öne çıkaralım?','s',['Şeref Gerginci','MAG Yapı','İkisi birlikte','Önerinizi bekliyoruz']],
  ['mag','MAG Yapı sizin için nedir?','s',['Firmamızın markası','Ayrı bir şirketimiz','Artık kullanmıyoruz']],
  ['magunvan','MAG Yapı’nın resmî unvanı','t'],
- ['buluntu','Buluntu Hoca Bulvarı’ndaki 3+1 projeniz hangisi?','s',['Adil Apartmanı','Özeyrem Apartmanı','Prestige Point','Ayrı bir projemiz','Bize ait değil']],
+ ['buluntu','Buluntu Hoca Bulvarı’ndaki 3+1 projeniz hangisi?','s',['Adil Apartmanı','Özeyranlı Apartmanı','Prestige Point','Ayrı bir projemiz','Bize ait değil']],
  ['kimde','Projelerin çizimleri ve büyük boy görselleri kimde?','n',['Bizde','OZA İç Mimarlık’ta','Mimarımızda','Bilmiyorum']],
  ['isteyelim','Sizi yormadan doğrudan onlardan isteyelim mi?','s',['Evet, siz isteyin','Biz iletelim']],
  ['irtibat','Kiminle görüşelim?','t','ad, telefon']];
@@ -202,6 +202,9 @@ let D={f:{},k:{},p:[],s:{}}, son=null;
 const yeni=o=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o});
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.p))D={f:o.f||{},k:o.k||{},p:o.p,s:o.s||{},h:o.h||[]}}catch(e){}
 for(const p of D.p)for(const k in p)if(p[k]=='Var'||p[k]=='Kısmen')p[k]='Sonra';
+// Cihazda eski yazımla kayıtlı kalan proje adını düzelt
+for(const p of D.p)if(p.ad=='Özeyrem Apartmanı'){p.ad='Özeyranlı Apartmanı';delete p.teyit}
+for(const g of [D.k,D.s])if(g.buluntu=='Özeyrem Apartmanı')g.buluntu='Özeyranlı Apartmanı';
 // Boş kartları at, daha önce eklenmemiş hazır projeleri ekle; silinenler geri gelmez
 D.h=D.h||[];D.p=D.p.filter(p=>Object.keys(p).some(k=>k!='id'&&String(p[k])));
 D.p=HAZIR.filter(x=>!D.h.includes(x.h)).map(yeni).concat(D.p);D.h=HAZIR.map(x=>x.h);

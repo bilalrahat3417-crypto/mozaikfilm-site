@@ -162,7 +162,7 @@ const HAZIR=[
  {h:'zuhre',ad:'Zühre',durum:'Tamamlandı',tarih:'2020'},
  {h:'meva',ad:'Meva',tarih:'2025',teyit:1},
  {h:'adil',ad:'Adil Apartmanı',tur:'Konut / site',tarih:'2026'},
- {h:'ozeyrem',ad:'Özeyrem Apartmanı',tur:'Konut / site',tarih:'2026',teyit:1},
+ {h:'ozeyrem',ad:'Özeyranlı Apartmanı',tur:'Konut / site',tarih:'2026'},
  {h:'asiyan',ad:'Aşiyan Villaları',tur:'Villa',tarih:'2022',konum:'Çamlıyayla'},
  {h:'prestij',ad:'Prestij Point',durum:'İnşaatı sürüyor'}];
 const RENK=['purple','blue','green','orange','pink','magenta'];
@@ -261,7 +261,7 @@ const gor=(p,k)=>!(p.durum=='Tamamlandı'&&BITMISTE_YOK.includes(k));
 // Araştırmada çıkan, listeyle eşleşmesi doğrulanmamış projeler
 const SORU=[
  ['guzelsehir','Güzelşehir’deki 3+1 projesi (2022) hangisi?','s',['Zühre','Ayrı bir projemiz','Bize ait değil','Bilmiyorum']],
- ['buluntu','Buluntu Hoca Bulvarı’ndaki 3+1 projesi (2026) hangisi?','s',['Adil Apartmanı','Özeyrem Apartmanı','Prestij Point','Ayrı bir projemiz','Bize ait değil']]];
+ ['buluntu','Buluntu Hoca Bulvarı’ndaki 3+1 projesi (2026) hangisi?','s',['Adil Apartmanı','Özeyranlı Apartmanı','Prestij Point','Ayrı bir projemiz','Bize ait değil']]];
 const SON=[
  ['tarih','Kalan dosyaları ne zaman yükleyebilirsiniz?','s',['Hepsini yükledim','Bu hafta','Gelecek hafta','Daha sonra']],
  ['eksik','Elinizde olmayan dosyalar kimde olabilir?','n',['Mimarda','Render ofisinde','Fotoğrafçıda','Matbaada','Belediyede','Bilmiyorum']],
@@ -273,6 +273,9 @@ let D={f:{},k:{},p:[],s:{}}, son=null;
 const yeni=o=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o});
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.p))D={f:o.f||{},k:o.k||{},p:o.p,s:o.s||{},h:o.h||[]}}catch(e){}
 for(const p of D.p)for(const k in p)if(p[k]=='Var'||p[k]=='Kısmen')p[k]='Sonra';
+// Cihazda eski yazımla kayıtlı kalan proje adını düzelt
+for(const p of D.p)if(p.ad=='Özeyrem Apartmanı'){p.ad='Özeyranlı Apartmanı';delete p.teyit}
+for(const g of [D.k,D.s])if(g.buluntu=='Özeyrem Apartmanı')g.buluntu='Özeyranlı Apartmanı';
 if(D.f.kisi===undefined)D.f.kisi='Aydın Gerginci';
 for(const k in BILINEN)if(D.k[k]===undefined)D.k[k]=BILINEN[k];
 // Boş kartları at, daha önce eklenmemiş hazır projeleri ekle; silinenler geri gelmez
